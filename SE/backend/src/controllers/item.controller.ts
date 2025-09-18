@@ -21,13 +21,13 @@ export const createItem = async (
   try {
     const { projectId, fileUrl, imageUrls, name, pages, size } = req.body;// lấy thông tin từ request
     if (!fileUrl || !projectId || !imageUrls)
-      return res.status(400).json({ message: "Missing projectId or fileUrl" });
+      return res.status(400).json({ message: "Missing projectId or fileUrl" });// trả về lỗi
 
     const project = await Project.findById(projectId);// tìm kiếm project theo id
-    if (!project) return res.status(404).json({ message: "Project not found" });
+    if (!project) return res.status(404).json({ message: "Project not found" });// trả về lỗi
 
     const user = await User.findById(project.user);// tìm kiếm project theo id của người dùng
-    if (!user) return res.status(404).json({ message: "User not found" });
+    if (!user) return res.status(404).json({ message: "User not found" });// trả về lỗi
 
     const setting = await Setting.findOne();// cài đặt max storage
     console.log(setting);
@@ -38,14 +38,14 @@ export const createItem = async (
       });
     }
     const item = new Item({
-      project: project._id,
-      fileName: name,
-      file: fileUrl,
-      fileImage: imageUrls,
-      status: "pending",
-      size: size,
-      result: [],
-      modelResponseRaw: null,
+      project: project._id,// id project
+      fileName: name,// tên file
+      file: fileUrl,// url file
+      fileImage: imageUrls,// url ảnh
+      status: "pending",// trạng thái
+      size: size,// kích thước
+      result: [],// kết quả
+      modelResponseRaw: null,// kết quả raw
       pages: pages,
     });
 
@@ -54,13 +54,13 @@ export const createItem = async (
 
     user.storageUse = user.storageUse + size; // tổng kích thước item lưu trữ đã sử dụng
 
-    await user.save();
-    await item.save();
-    await project.save();
+    await user.save();// lưu lại thông tin người dùng
+    await item.save();// lưu lại thông tin item
+    await project.save();// lưu lại thông tin project
 
-    await sendToQueue({ itemId: item._id, fileUrl, pages: pages });
+    await sendToQueue({ itemId: item._id, fileUrl, pages: pages });// gửi thông tin item vào queue để xử lý (rabbitmq)
 
-    return res.status(201).json({ message: "Item created", item });
+    return res.status(201).json({ message: "Item created", item });// trả về thông tin item đã được tạo
   } catch (error) {
     next(error);
   }
@@ -72,12 +72,12 @@ export const getItemById = async (
   next: NextFunction
 ) => {
   try {
-    const id = req.params.id;
-    const item = await Item.findOne({ _id: id });
-    if (!item) return res.status(404).json({ message: "Not found" });
-    res.json(item);
+    const id = req.params.id;// lấy id item
+    const item = await Item.findOne({ _id: id });// tìm kiếm item theo id
+    if (!item) return res.status(404).json({ message: "Not found" });// trả về lỗi
+    res.json(item);// trả về item
   } catch {
-    res.status(500).json({ message: "Server Internal Error" });
+    res.status(500).json({ message: "Server Internal Error" });// trả về lỗi
   }
 };
 // Lấy thông tin result theo item id
@@ -91,10 +91,10 @@ export const getResultByItemId = async (
     const page = req.query.page;// lấy page
     const item = await Result.find({ item: id, page: page });// tìm kiếm result theo item id và page
     
-    if (!item) return res.status(404).json({ message: "Not found" });
-    res.json(item);
+    if (!item) return res.status(404).json({ message: "Not found" });// trả về lỗi
+    res.json(item);// trả về result
   } catch {
-    res.status(500).json({ message: "Server Internal Error" });
+    res.status(500).json({ message: "Server Internal Error" });// trả về lỗi
   }
 };
 
@@ -108,13 +108,13 @@ export const deleteItem = async (
     const { id } = req.params;// lấy id item
 
     const item = await Item.findById(id);// tìm kiếm item theo id
-    if (!item) return res.status(404).json({ message: "Item not found" });
+    if (!item) return res.status(404).json({ message: "Item not found" });// trả về lỗi
 
     const project = await Project.findById(item.project);// tìm kiếm project theo id
-    if (!project) return res.status(404).json({ message: "Project not found" });
+    if (!project) return res.status(404).json({ message: "Project not found" });// trả về lỗi
 
     const user = await User.findById(project.user);// tìm kiếm user theo id
-    if (!user) return res.status(404).json({ message: "User not found" });
+    if (!user) return res.status(404).json({ message: "User not found" });// trả về lỗi
 
     user.storageUse = user.storageUse - item.size;// trừ kích thước item lưu trữ đã bị xóa, cho ra kích thước item còn lại mà người dùng lưu trữ
 
@@ -126,7 +126,7 @@ export const deleteItem = async (
     await item.deleteOne();// Bắt đầu xóa item
 
     // TODO: Xoá file trên GCS nếu cần
-    return res.status(200).json({ message: "Item deleted" });
+    return res.status(200).json({ message: "Item deleted" });// trả về thông tin item đã được xóa
   } catch (error) {
     next(error);
   }

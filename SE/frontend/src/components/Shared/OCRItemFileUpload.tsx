@@ -15,7 +15,7 @@ const OCRItemFileUpload = ({ index, fileName, fileSize, onRemove }: IProps) => {
     }
   };
 
-  return (
+  return (// Storage Screen
     <div
       key={index}
       className="flex justify-between gap-2 items-center border px-3 py-2 rounded-md"

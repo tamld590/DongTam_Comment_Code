@@ -60,7 +60,7 @@ const OCRProjectItem = ({
     setOpenPopover(!openPopover);
   };
 
-  return (
+  return (//Project Item card in Dashboard Screen
     <div
       className={cn(
         "cursor-pointer z-0 transition hover:ring-1 hover:ring-neutral-500  bg-white p-4 relative rounded-lg",
@@ -152,7 +152,7 @@ const OCRProjectItem = ({
           </div>
         </div>
       </div>
-      <OCRDialog
+      <OCRDialog // Project metadata (after clicking "About Project")
         title="Project detail"
         open={openDialogInfo}
         onOpenChange={handleControlDialogInfo}

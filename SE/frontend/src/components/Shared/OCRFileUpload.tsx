@@ -30,7 +30,7 @@ const OCRFileUpload = ({
     if (value?.length === maxFileLength && newFiles.length > 0) {
       toast.warning("Can not upload exceed 3 files");
     } else {
-      const updatedFiles = [...(value || []), ...newFiles].slice(0, 3);
+      const updatedFiles = [...(value || []), ...newFiles].slice(0, maxFileLength);
       onChange(updatedFiles);
     }
   };
@@ -58,9 +58,9 @@ const OCRFileUpload = ({
     event.preventDefault();
   };
 
-  return (
+  return (//Uploading Screen and Upload Confirm Screen
     <div className="flex flex-col gap-4 w-full">
-      {value.length === 0 ? (
+      {value.length === 0 ? (//Uploading Screen
         <div
           className="relative flex flex-col justify-center items-center gap-2 py-4 w-full border border-blue-200 rounded-xl cursor-pointer"
           onDrop={handleDrop}
@@ -86,11 +86,11 @@ const OCRFileUpload = ({
           </div>
           <div className="z-0 text-neutral-500">Supported: pdf, jpg, png</div>
         </div>
-      ) : loading ? (
+      ) : loading ? (//Loading Screen
         <div className="w-full h-full flex justify-center items-center p-4">
           <BounceLoader size={30}></BounceLoader>
         </div>
-      ) : (
+      ) : (//Upload Confirm Screen
         <>
           <div className="flex flex-col gap-2 bg-white p-4 rounded-xl border border-blue-200">
             <h3 className="text-sm font-medium text-neutral-700">

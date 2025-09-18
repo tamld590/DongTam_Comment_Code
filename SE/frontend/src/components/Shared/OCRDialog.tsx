@@ -24,7 +24,7 @@ interface IProps {
   classNameHeader?: string;
   classNameFooter?: string;
 }
-
+//Dialog component
 const OCRDialog = ({
   open,
   footer,
@@ -40,19 +40,19 @@ const OCRDialog = ({
   onOpenChange,
 }: IProps) => {
   return (
-    <Dialog modal={true} open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className={classNameContainer} hidden={hiddenButtonExit}>
-        <DialogHeader className={classNameHeader}>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
+    <Dialog modal={true} open={open} onOpenChange={onOpenChange}>{/*to show dialog*/}
+      <DialogTrigger asChild>{trigger}</DialogTrigger>{/*to show trigger button*/}
+      <DialogContent className={classNameContainer} hidden={hiddenButtonExit}>{/*to show dialog content*/}
+        <DialogHeader className={classNameHeader}>{/*to show dialog header*/}
+          <DialogTitle>{title}</DialogTitle>{/*to show dialog title*/}
+          <DialogDescription>{description}</DialogDescription>{/*to show dialog description*/}
         </DialogHeader>
         <div
           className={cn("flex max-h-full flex-grow flex-col", classNameContent)}
         >
           {children}
         </div>
-        <DialogFooter className={classNameFooter}>{footer}</DialogFooter>
+        <DialogFooter className={classNameFooter}>{footer}</DialogFooter>{/*to show dialog footer*/}
       </DialogContent>
     </Dialog>
   );

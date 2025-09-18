@@ -1,3 +1,4 @@
+//Storage Screen
 import React from "react";
 
 const Storage = () => {

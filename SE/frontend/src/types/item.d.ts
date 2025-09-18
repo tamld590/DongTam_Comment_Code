@@ -1,3 +1,4 @@
+// Giao diện cho item
 export interface IItemResponse {
   _id: string;
   project: string;
@@ -12,16 +13,16 @@ export interface IItemResponse {
   updatedAt: Date;
   pages: number;
 }
-
+// Giao diện cho response item
 export interface IResponseItemData {
   items: IItemResponse[];
   totalPages: number;
 }
-
+// Giao diện cho item map
 export interface IItemMap extends IItemResponse {
   id: string;
 }
-
+// Giao diện cho result
 export interface IResult {
   _id: string;
   fieldType: string;
@@ -35,7 +36,7 @@ export interface IResult {
   confidence_score: number;
   item: string;
 }
-
+// Giao diện cho metadata
 export interface Metadata {
   totalDocuments: number;
   totalPages: number;
@@ -43,7 +44,7 @@ export interface Metadata {
   totalSuccessfulPages: number;
   totalFailurePages: number;
 }
-
+// Giao diện cho upload response
 export interface IUploadResponse {
   pdfUrl: string;
   imageUrls: string[];

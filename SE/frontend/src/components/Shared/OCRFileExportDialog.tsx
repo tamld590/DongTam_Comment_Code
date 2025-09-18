@@ -23,7 +23,7 @@ export function OCRFileExportDialog({ trigger, data, onContinue }: IProps) {
     }
   };
 
-  return (
+  return (// Download Confirm Screen
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent>

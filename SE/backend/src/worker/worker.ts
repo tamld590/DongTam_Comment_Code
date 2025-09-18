@@ -80,12 +80,12 @@ const startWorker = async () => {
           {
             headers: form.getHeaders(),
             timeout: 120000,
-          }
+          }// timeout
         );
 
         const resultResponse = (modelRes as any).data.result;
         console.log("ARRAY LENGTH:::", resultResponse.length);// in ra thông tin file
-        const success = (modelRes as any).data.success;
+        const success = (modelRes as any).data.success;// dữ liệu thành công
 
         const resultDocs: any[] = []; // raw data
 
@@ -107,30 +107,30 @@ const startWorker = async () => {
           await Result.insertMany(resultDocs);
           console.log(`Inserted ${resultDocs.length} result(s) for page ${i}`);// chèn thông tin file vào collection Result
         }
-        console.log(resultDocs);
-        allResults.push(modelRes.data);
+        console.log(resultDocs);// in ra thông tin file
+        allResults.push(modelRes.data);// push vào mảng
       }
       // Bước 3: Cập nhật item
       await Item.findByIdAndUpdate(itemId, {
         status: "success",
-        modelResponseRaw: allResults,
-      });
+        modelResponseRaw: allResults,// push vào mảng
+      });// xử lý logic cập nhật item
 
-      console.log(`Item ${itemId} updated successfully`);
+      console.log(`Item ${itemId} updated successfully`);// in ra thông tin file
     } catch (error) {
       if ((error as any).response) {
         console.error("Status:", (error as any).response.status);
         console.error("Data:", (error as any).response.data);
         console.error("Headers:", (error as any).response.headers);
       }
-      await Item.findByIdAndUpdate(itemId, { status: "failure" });
+      await Item.findByIdAndUpdate(itemId, { status: "failure" });// thực thi cập nhật item
     } finally {
       // Dọn file sau khi xử lý xong
       // if (fs.existsSync(localPath)) {
       //   fs.unlinkSync(localPath);
       //   console.log(`Deleted temp file: ${localPath}`);
       // }
-      channel.ack(msg);
+      channel.ack(msg);// nhận message
     }
   });
 };

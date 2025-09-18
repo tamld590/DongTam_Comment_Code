@@ -1,5 +1,5 @@
 import { Result } from "../models/result.model";
-
+// Cập nhật thông tin result thông qua id result
 export const ResultService = {
   update: async (id: string, updateData: any) => {
     return await Result.findOneAndUpdate(
@@ -11,5 +11,5 @@ export const ResultService = {
       },
       { new: true }
     );
-  },
+  },// cập nhật thông tin result thông qua id result
 };

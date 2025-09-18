@@ -1,3 +1,4 @@
+//Admin Dashboard Screen
 import AdminDashboard from "@/components/Admin/Dashboard";
 import React from "react";
 

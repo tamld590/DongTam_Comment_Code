@@ -6,12 +6,20 @@ import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
+/**
+ * Component gốc của Alert Dialog
+ * Đây là thành phần chính bao bọc tất cả các thành phần khác của dialog
+ */
 function AlertDialog({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
 }
 
+/**
+ * Nút kích hoạt hiển thị dialog
+ * Thường là một button khi click vào sẽ hiển thị dialog
+ */
 function AlertDialogTrigger({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
@@ -20,6 +28,10 @@ function AlertDialogTrigger({
   )
 }
 
+/**
+ * Portal để render dialog ra ngoài DOM hiện tại
+ * Giúp tránh các vấn đề về z-index và overflow
+ */
 function AlertDialogPortal({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Portal>) {
@@ -28,6 +40,10 @@ function AlertDialogPortal({
   )
 }
 
+/**
+ * Lớp phủ mờ phía sau dialog
+ * Giúp tập trung sự chú ý vào dialog
+ */
 function AlertDialogOverlay({
   className,
   ...props
@@ -44,6 +60,10 @@ function AlertDialogOverlay({
   )
 }
 
+/**
+ * Nội dung chính của dialog
+ * Chứa tiêu đề, mô tả và các nút hành động
+ */
 function AlertDialogContent({
   className,
   ...props
@@ -63,6 +83,10 @@ function AlertDialogContent({
   )
 }
 
+/**
+ * Phần đầu của dialog
+ * Thường chứa tiêu đề và mô tả
+ */
 function AlertDialogHeader({
   className,
   ...props
@@ -76,6 +100,10 @@ function AlertDialogHeader({
   )
 }
 
+/**
+ * Phần chân của dialog
+ * Thường chứa các nút hành động như Xác nhận, Hủy
+ */
 function AlertDialogFooter({
   className,
   ...props
@@ -92,6 +120,10 @@ function AlertDialogFooter({
   )
 }
 
+/**
+ * Tiêu đề của dialog
+ * Thường là dòng chữ in đậm ở đầu dialog
+ */
 function AlertDialogTitle({
   className,
   ...props
@@ -105,6 +137,10 @@ function AlertDialogTitle({
   )
 }
 
+/**
+ * Mô tả của dialog
+ * Cung cấp thông tin chi tiết về hành động sắp thực hiện
+ */
 function AlertDialogDescription({
   className,
   ...props
@@ -118,6 +154,10 @@ function AlertDialogDescription({
   )
 }
 
+/**
+ * Nút hành động chính (Xác nhận)
+ * Thường là nút để thực hiện hành động chính trong dialog
+ */
 function AlertDialogAction({
   className,
   ...props
@@ -130,6 +170,10 @@ function AlertDialogAction({
   )
 }
 
+/**
+ * Nút hủy bỏ
+ * Dùng để đóng dialog mà không thực hiện hành động
+ */
 function AlertDialogCancel({
   className,
   ...props

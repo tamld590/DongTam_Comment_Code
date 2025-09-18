@@ -4,13 +4,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import ProjectForm from "../ProjectForm";
-
+// Định nghĩa EditProjectPage component cho Create Project Screen nhưng thực thi edit project
 export default function EditProjectPage() {
   const params = useParams();
   const id = params.slug as string;
   console.log(id);
 
-  return (
+  return (//Phần trên đầu của Create Project Screen
     <OCRContainer>
       <div className="flex flex-col gap-4">
         <div className="flex gap-2 text-xl font-medium text-neutral-950 items-center mb-4">
@@ -21,6 +21,6 @@ export default function EditProjectPage() {
         </div>
         <ProjectForm id={id} />
       </div>
-    </OCRContainer>
+    </OCRContainer>//Phần form của Create Project Screen nhưng thực thi edit project
   );
 }

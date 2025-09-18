@@ -19,19 +19,19 @@ app.use(
     origin: true,
     credentials: true,
   })
-);
-app.use(morgan("combined"));
-app.use(helmet());
-app.use(compression());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+);// middleware cors
+app.use(morgan("combined"));// middleware morgan
+app.use(helmet());// middleware helmet
+app.use(compression());// middleware compression
+app.use(express.json());// middleware express json
+app.use(express.urlencoded({ extended: true }));// middleware express urlencoded
 
 // init routes
-app.use("/v1/api", router);
-app.use("/static", express.static(path.join(process.cwd(), "public")));
+app.use("/v1/api", router);// đường dẫn router mặc định tới các endpoint
+app.use("/static", express.static(path.join(process.cwd(), "public")));// đường dẫn static
 
 app.listen(Number(port), "0.0.0.0", () => {
-  console.log(`Server running on port ${port}`);
+  console.log(`Server running on port ${port}`);// in ra thông tin file
 });
 
 export default app;

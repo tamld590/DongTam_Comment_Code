@@ -28,7 +28,7 @@ export function OCRAlertDialog({
       onContinue();
     }
   };
-  return (
+  return (//Alert Dialog Component
     <AlertDialog open={open} onOpenChange={onOpenChange}> 
       <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
       <AlertDialogContent>

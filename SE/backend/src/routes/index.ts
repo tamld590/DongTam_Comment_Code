@@ -8,13 +8,19 @@ import adminRouter from "./admin";
 import resultRouter from "./result/result.route";
 
 const router = Router();
-
+//router auth
 router.use(authRouter);
+//router user
 router.use(userRouter);
+//router result
 router.use(resultRouter);
+//router project
 router.use(projectRouter);
+//router item
 router.use(itemRouter);
+//router upload
 router.use(uploadRouter);
+//router admin
 router.use("/admin", adminRouter);
 
 export default router;

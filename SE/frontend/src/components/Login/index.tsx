@@ -17,7 +17,7 @@ const loginSchema = z.object({
     .min(6, { message: "Password must be at least 6 characters." }),
 });
 
-type LoginForm = z.infer<typeof loginSchema>;
+type LoginForm = z.infer<typeof loginSchema>;// Định nghĩa typeLoginForm
 
 export default function SignIn() {
   const router = useRouter();
@@ -40,7 +40,7 @@ export default function SignIn() {
       // Lưu token vào localStorage
       localStorage.setItem("accessToken", accessToken);
       localStorage.setItem("refreshToken", refreshToken);
-      localStorage.setItem("userInfo", user);
+      localStorage.setItem("userInfo", user);// Lưu thông tin user vào localStorage
 
       // Redirect user
       if (res.data.user.role === "000") {
@@ -63,7 +63,7 @@ export default function SignIn() {
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout> {/*Sign In Screen*/}
       <AnimatedPage>
         <h2 className="text-2xl font-semibold mb-2">Sign in</h2>
         <p className="text-sm mb-8">

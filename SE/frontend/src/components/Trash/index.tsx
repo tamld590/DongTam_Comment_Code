@@ -1,6 +1,6 @@
 import React from "react";
 import OCRContainer from "../Shared/OCRContainer";
-
+//Trash Screen
 const Trash = () => {
   return (
     <OCRContainer>

@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { ResultService } from "../services/result.service";
 import { Item } from "../models/item.model";
-
+//thay đổi kết quả thu được
 export const updateResult = async (req: Request, res: Response) => {
   try {
     const id = req.params.id;
@@ -14,12 +14,12 @@ export const updateResult = async (req: Request, res: Response) => {
     };
     console.log(updateData);
     // Cập nhật result
-    const result = await ResultService.update(id, updateData);
+    const result = await ResultService.update(id, updateData);// thay đổi kết quả thu được
     console.log(result)
     if (!result) return res.status(404).json({ message: "Not found" });
 
     // Cập nhật item tương ứng
-    await Item.updateOne({ _id: result.item }, { $set: { isEdited: true } });
+    await Item.updateOne({ _id: result.item }, { $set: { isEdited: true } });// thay đổi thông tin item tương ứng
 
     res.json(result);
   } catch (err) {

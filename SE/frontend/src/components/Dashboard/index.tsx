@@ -51,7 +51,7 @@ const Dashboard = () => {
       toast.error("Something went wrong");
     }
   };
-  return (
+  return (//Dashboard (Dashboard Screen)
     <OCRContainer>
       <div className="flex flex-col items-center">
         <div className="w-full flex items-center justify-between">

@@ -239,7 +239,7 @@ const OCRProjectDetail: React.FC<OCRProjectDetailProps> = ({ data }) => {
     setIsEditMode(false);
   }, []);
 
-  return (
+  return (//Invoice Detail Screen
     <FormProvider {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmitEdit)}
