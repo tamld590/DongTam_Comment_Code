@@ -1,0 +1,13 @@
+@url_dev = http://localhost:5001/v1/api
+
+# POST {{url_dev}}/login
+# Content-Type: application/json
+
+# {
+#     "email": "user1@gmail.com",
+#     "password": "123456"
+# }
+
+GET {{url_dev}}/me
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NThlZmZjYTQ2YWE4MzVhYzAyYWNhYyIsImlhdCI6MTc1MDY2MDExNCwiZXhwIjoxNzUwODMyOTE0fQ.V3U3JVmyxDLpjbRCl-teSli6PgKA8MFx7irkc1CGBuo

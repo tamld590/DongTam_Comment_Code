@@ -1,0 +1,52 @@
+{
+    "result": [
+        {
+            "fieldType": "TABLE",
+            "id": 0,
+            "name": "Table",
+            "value": "<table border='1' style='border-collapse: collapse; width: 100%;'><tr><th>Inspection Characteristics</th><th>Batches>>></th><th>660220075</th><th>660220076</th><th>660220077</th></tr><tr><td>Assay (as CaBr₂)</td><td>95.0% min</td><td>O.K.</td><td>O.K.</td><td>O.K.</td></tr><tr><td>Cl⁻ (as CaCl₂)</td><td>1.5% max</td><td>1.5 % max</td><td>0.68</td><td>0.24</td></tr></table>",
+            "rotateAngle": 0,
+            "left_x": 0.12030075187969924,
+            "left_y": 0.36642857142857144,
+            "right_x": 0.8721804511278195,
+            "right_y": 0.45357142857142857,
+            "confidence_score": 0
+        },
+        {
+            "fieldType": "TEXT",
+            "id": 0,
+            "name": "Date",
+            "value": "11 November 2019",
+            "rotateAngle": 0,
+            "left_x": 0.6381578947368421,
+            "left_y": 0.1392857142857143,
+            "right_x": 0.7772556390977443,
+            "right_y": 0.15642857142857142,
+            "confidence_score": 0
+        },
+        {
+            "fieldType": "TEXT",
+            "id": 1,
+            "name": "Product Name",
+            "value": "CALCIUM BROMIDE 95%",
+            "rotateAngle": 0,
+            "left_x": 0.3167293233082707,
+            "left_y": 0.23714285714285716,
+            "right_x": 0.4783834586466165,
+            "right_y": 0.25142857142857145,
+            "confidence_score": 0
+        },
+        {
+            "fieldType": "TEXT",
+            "id": 2,
+            "name": "P.O. Number",
+            "value": "4600060396",
+            "rotateAngle": 0,
+            "left_x": 0.3223684210526316,
+            "left_y": 0.29214285714285715,
+            "right_x": 0.5122180451127819,
+            "right_y": 0.3028571428571429,
+            "confidence_score": 0
+        }
+    ]
+}
