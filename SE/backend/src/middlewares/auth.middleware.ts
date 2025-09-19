@@ -3,53 +3,53 @@ import jwt from "jsonwebtoken";
 import { User } from "../models/user.model";
 
 const JWT_SECRET = process.env.JWT_SECRET || "SECRET_KEY";
-// middleware xác thực người dùng
+//middleware để xác thực token
 export const authenticate: RequestHandler = async (
-  req: Request,// request
-  res: Response,// response
-  next: NextFunction// next function
+  req: Request,//yêu cầu từ client
+  res: Response,//phản hồi từ server
+  next: NextFunction//cho phép chuyển tiếp đến middleware tiếp theo
 ) => {
-  const authHeader = req.headers.authorization;// lấy thông tin xác thực từ phía client gửi lên
+  const authHeader = req.headers.authorization;//lấy token từ header
   if (!authHeader) {
-    res.status(401).json({ message: "AUTH_ERROR" });// Nếu không có header Authorization
+    res.status(401).json({ message: "AUTH_ERROR" });//Trả về lỗi (không có quyền truy cập) nếu không có token
     return;
   }
-  // Tách lấy token từ header
-  const token = authHeader.split(" ")[1];
+
+  const token = authHeader.split(" ")[1];//lấy token từ header
   try {
-    const decoded = await jwt.verify(token, JWT_SECRET);// Xác thực token
-    (req as any).user = decoded;// Lưu thông tin user vào request
+    const decoded = await jwt.verify(token, JWT_SECRET);//Xác thực token
+    (req as any).user = decoded;//Lưu thông tin user vào request
     next();
   } catch {
-    res.status(403).json({ message: "AUTH_ERROR" });// Nếu xác thực thất bại
+    res.status(403).json({ message: "AUTH_ERROR" });//Trả về lỗi nếu token không hợp lệ hoặc hết hạn
     return;
   }
 };
 
-// middleware xác thực quản trị viên
+//middleware để xác thực admin
 export const adminAuthenticate: RequestHandler = async (
-  req: Request,// request
-  res: Response,// response
-  next: NextFunction// next function
+  req: Request,//yêu cầu từ client
+  res: Response,//phản hồi từ server
+  next: NextFunction//cho phép chuyển tiếp đến middleware tiếp theo
 ) => {
-  const user = (req as any).user;// lấy thông tin user từ phía client gửi lên
+  const user = (req as any).user;//Lấy thông tin user từ request
 
   if (!user) {
-    console.log("Log 1");// in ra thông tin user lên console
-    res.status(401).json({ message: "AUTH_ERROR" });// Nếu không có thông tin user để xác thực
+    console.log("Log 1");
+    res.status(401).json({ message: "AUTH_ERROR" });//Trả về lỗi (không có quyền truy cập) nếu không có token
     return;
   }
 
-  const userAdmin = await User.findById(user.id).lean();// tìm kiếm user trong database
+  const userAdmin = await User.findById(user.id).lean();//Lấy thông tin user từ database
   if (
     userAdmin &&
     userAdmin.role === "000" &&
     userAdmin.email === "admin@gmail.com"
   ) {
-    next(); // pass qua (cho phép truy cập)
-    console.log("Admin account: ", userAdmin);// in ra thông tin user admin
+    next(); // pass qua middleware tiếp theo
+    console.log("Admin account: ", userAdmin);//In thông tin admin
   } else {
-    res.status(403).json({ message: "FORBIDDEN" });// Chặn nếu không có quyền truy cập của admin
+    res.status(403).json({ message: "FORBIDDEN" });//Trả về lỗi (không có quyền truy cập) nếu không phải admin
     return;
   }
 };

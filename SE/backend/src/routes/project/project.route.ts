@@ -7,26 +7,25 @@ import {
   getProjects,
   getItemByProjectId,
   updateProject,
-  getProjectMetadata
+  getProjectMetadata,
+  getDeletedEntities,
+  restoreProject,
+  clearTrash,
 } from "../../controllers/project.controller";
 import { authenticate } from "../../middlewares/auth.middleware";
+// Xử lý các route liên quan đến project
+const projectRouter = Router();
 
-const projectRouter = Router();// router project
-// middleware xác thực người dùng
-projectRouter.use(authenticate);
-// route tạo project xử lý bất đồng bộ
-projectRouter.post("/project", asyncHandler(createProject));
-// route lấy project xử lý bất đồng bộ
-projectRouter.get("/project", asyncHandler(getProjects));
-// route lấy item theo project id xử lý bất đồng bộ
-projectRouter.get("/project/:id/item", asyncHandler(getItemByProjectId));
-// route lấy project theo id xử lý bất đồng bộ
-projectRouter.get("/project/:id", asyncHandler(getProjectById));
-// route lấy thông tin của project xử lý bất đồng bộ
-projectRouter.get("/project/:id/metadata", asyncHandler(getProjectMetadata))
-// route cập nhật project xử lý bất đồng bộ
-projectRouter.put("/project/:id", asyncHandler(updateProject));
-// route xóa project xử lý bất đồng bộ
-projectRouter.delete("/project/:id", asyncHandler(deleteProject));
+projectRouter.use(authenticate);//Áp dụng middleware authentication cho tất cả các route của project
 
+projectRouter.post("/project", asyncHandler(createProject));//Route tạo project
+projectRouter.get("/project", asyncHandler(getProjects));//Route lấy danh sách project
+projectRouter.get("/project/trash", asyncHandler(getDeletedEntities));//Route lấy danh sách các project (thực thể project) đã xóa
+projectRouter.get("/project/:id/item", asyncHandler(getItemByProjectId));//Route lấy danh sách item thuộc project thông qua id project
+projectRouter.get("/project/:id", asyncHandler(getProjectById));//Route lấy thông tin project thông qua id
+projectRouter.get("/project/:id/metadata", asyncHandler(getProjectMetadata));//Route lấy thông tin của project thông qua id
+projectRouter.put("/project/:id", asyncHandler(updateProject));//Route cập nhật thông tin project thông qua id
+projectRouter.delete("/project/trash", asyncHandler(clearTrash));//Route xóa tất cả các project lẫn item(kể cả thực thể project) đã xóa
+projectRouter.delete("/project/:id", asyncHandler(deleteProject));//Route xóa project thông qua id
+projectRouter.put("/project/restore/:id", asyncHandler(restoreProject));//Route khôi phục project đã xóa thông qua id
 export default projectRouter;

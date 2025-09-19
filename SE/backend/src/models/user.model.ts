@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
-
+//khởi tạo interface cho collection User
 export interface IUser extends Document {
   name: string;
   email: string;
@@ -11,7 +11,7 @@ export interface IUser extends Document {
   comparePassword(password: string): Promise<boolean>;
 }
 
-// Declare the Schema of the Mongo model
+//khởi tạo schema cho collection User
 const UserSchema = new mongoose.Schema<IUser>(
   {
     name: {
@@ -44,18 +44,20 @@ const UserSchema = new mongoose.Schema<IUser>(
     timestamps: true,
   }
 );
-// middleware mã hóa mật khẩu trước khi lưu vào database
+
+//thêm middleware mã hóa password trước khi save vào database
 UserSchema.pre("save", async function (next) {
   if (!this.isModified("password")) return next();
-  const salt = await bcrypt.genSalt(10);// tạo salt
-  this.password = await bcrypt.hash(this.password, salt);// mã hóa mật khẩu
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
   next();
 });
-// method so sánh mật khẩu
+
+//thêm method comparePassword để so sánh password
 UserSchema.methods.comparePassword = async function (
   password: string
 ): Promise<boolean> {
-  return bcrypt.compare(password, this.password);// so sánh mật khẩu
+  return bcrypt.compare(password, this.password);
 };
-// export collection User ra để sử dụng
+//export collection cho User ra database
 export const User = mongoose.model("User", UserSchema);

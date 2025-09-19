@@ -4,14 +4,14 @@ import { getProjectById } from "@/services/project.service";
 import { IProject } from "@/types/project";
 import { useCallback, useEffect, useState } from "react";
 
-const useProject = () => {
+const useProject = (id?: string) => {
   const [projectList, setProjectList] = useState<IProject[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   const fetch = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await getProjectById();
+      const response = await getProjectById(id);
       setProjectList(response);
     } catch {
       console.log("Something went wrong");

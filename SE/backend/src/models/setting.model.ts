@@ -3,7 +3,8 @@ import mongoose, { model, Schema } from "mongoose";
 export interface ISetting extends Document {
   maxStorage: number;
 }
-// định nghĩa schema cho collection setting
+
+//khởi tạo schema cho collection Setting
 const SettingSchema = new mongoose.Schema<ISetting>({
   maxStorage: {
     type: Schema.Types.Number,
@@ -11,5 +12,6 @@ const SettingSchema = new mongoose.Schema<ISetting>({
     default: 5, // default 5 GB for each user
   },
 });
-// export collection Setting ra để sử dụng
+
+//export collection cho Setting ra database
 export const Setting = model<ISetting>("Setting", SettingSchema);

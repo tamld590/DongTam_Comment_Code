@@ -1,6 +1,6 @@
 // models/project.model.ts
 import { Schema, model, Types, Document } from "mongoose";
-// định nghĩa interface cho project
+//định nghĩa interface cho project
 export interface IProject extends Document {
   name: string;
   description?: string;
@@ -10,7 +10,8 @@ export interface IProject extends Document {
   deleteDate: Date;
   totalItems: number;
 }
-// định nghĩa schema để tạo collection project
+
+//khởi tạo schema
 const ProjectSchema = new Schema<IProject>(
   {
     name: { type: String, required: true },
@@ -23,5 +24,6 @@ const ProjectSchema = new Schema<IProject>(
   },
   { timestamps: true }
 );
-// export collection Project ra để sử dụng
+
+//export collection cho Project ra database
 export const Project = model<IProject>("Project", ProjectSchema);

@@ -57,9 +57,13 @@ export type IResultForm = z.infer<typeof resultSchema>;
 
 interface OCRProjectDetailProps {
   data: IItemMap;
+  isAdmin?: boolean;
 }
 
-const OCRProjectDetail: React.FC<OCRProjectDetailProps> = ({ data }) => {
+const OCRProjectDetail: React.FC<OCRProjectDetailProps> = ({
+  data,
+  isAdmin,
+}) => {
   const [isEditMode, setIsEditMode] = useState<boolean>(false);
   const [page, setPage] = useState<number>(0);
   const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
@@ -239,7 +243,7 @@ const OCRProjectDetail: React.FC<OCRProjectDetailProps> = ({ data }) => {
     setIsEditMode(false);
   }, []);
 
-  return (//Invoice Detail Screen
+  return (
     <FormProvider {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmitEdit)}
@@ -335,33 +339,36 @@ const OCRProjectDetail: React.FC<OCRProjectDetailProps> = ({ data }) => {
                         </Carousel>
                       </div>
                     </div>
-
-                    {isEditMode ? (
-                      <div className="w-full gap-2 flex justify-end items-center">
-                        <Button
-                          type="button"
-                          onClick={onExitEditMode}
-                          variant="outline"
-                        >
-                          Cancel
-                        </Button>
-                        <Button
-                          type="submit"
-                          className="px-6 bg-blue-700 hover:bg-blue-800"
-                        >
-                          Submit
-                        </Button>
-                      </div>
-                    ) : (
-                      <div className="w-full flex justify-end items-center">
-                        <Button
-                          type="button"
-                          onClick={onChangeEditMode}
-                          className="px-6 bg-blue-700 hover:bg-blue-800"
-                        >
-                          Edit
-                        </Button>
-                      </div>
+                    {!isAdmin && (
+                      <>
+                        {isEditMode ? (
+                          <div className="w-full gap-2 flex justify-end items-center">
+                            <Button
+                              type="button"
+                              onClick={onExitEditMode}
+                              variant="outline"
+                            >
+                              Cancel
+                            </Button>
+                            <Button
+                              type="submit"
+                              className="px-6 bg-blue-700 hover:bg-blue-800"
+                            >
+                              Submit
+                            </Button>
+                          </div>
+                        ) : (
+                          <div className="w-full flex justify-end items-center">
+                            <Button
+                              type="button"
+                              onClick={onChangeEditMode}
+                              className="px-6 bg-blue-700 hover:bg-blue-800"
+                            >
+                              Edit
+                            </Button>
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
                 )}

@@ -1,4 +1,4 @@
-//Admin Dashboard Screen
+"use client"
 import AdminDashboard from "@/components/Admin/Dashboard";
 import React from "react";
 

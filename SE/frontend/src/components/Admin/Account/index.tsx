@@ -8,6 +8,7 @@ import { ITableHeader } from "@/types";
 import { IUserResponse } from "@/types/user";
 import { formatDateTimeVN, formatSizeStorage } from "@/utils/utils";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const AdminAccount = () => {
@@ -88,13 +89,15 @@ const AdminAccount = () => {
         label: "Actions",
         renderRow: (data) => (
           <div className="text-sm p-2 flex items-center gap-3 text-start font-medium text-neutral-500">
-            <Image
-              src={"/icons/eye.svg"}
-              height={16}
-              width={16}
-              alt="eye-icon"
-              className="cursor-pointer"
-            />
+            <Link href={`/admin/account/user/${data._id}`}>
+              <Image
+                src={"/icons/eye.svg"}
+                height={16}
+                width={16}
+                alt="eye-icon"
+                className="cursor-pointer"
+              />
+            </Link>
           </div>
         ),
         renderHeader: (label) => <OCRHeaderCellTable label={label} />,

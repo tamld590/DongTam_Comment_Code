@@ -7,13 +7,18 @@ import { useRouter } from "next/navigation"; // ✅ Sửa tại đây
 import React, { useState } from "react";
 import { OCRPopover } from "./OCRPopover";
 import { OCRAlertDialog } from "./OCRAlertDialog";
-import { formatDateTimeVN, formatDateVN, formatSizeStorage } from "@/utils/utils";
+import {
+  formatDateTimeVN,
+  formatDateVN,
+  formatSizeStorage,
+} from "@/utils/utils";
 import { cn } from "@/lib/utils";
 import OCRDialog from "./OCRDialog";
 
 interface IProps {
   item: IProject;
   isAlignVertical: boolean;
+  isView?: boolean;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
 }
@@ -21,6 +26,7 @@ interface IProps {
 const OCRProjectItem = ({
   item,
   isAlignVertical,
+  isView,
   onEdit,
   onDelete,
 }: IProps) => {
@@ -32,7 +38,17 @@ const OCRProjectItem = ({
   const onClick = (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault();
 
-    router.push(`/project/${item?._id}?name=${encodeURIComponent(item?.name)}`); // dùng query thủ công
+    if (isView) {
+      router.push(
+        `/admin/account/user/project/${item?._id}?name=${encodeURIComponent(
+          item?.name
+        )}`
+      );
+    } else {
+      router.push(
+        `/project/${item?._id}?name=${encodeURIComponent(item?.name)}`
+      );
+    }
   };
 
   const handleEdit = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -60,7 +76,7 @@ const OCRProjectItem = ({
     setOpenPopover(!openPopover);
   };
 
-  return (//Project Item card in Dashboard Screen
+  return (
     <div
       className={cn(
         "cursor-pointer z-0 transition hover:ring-1 hover:ring-neutral-500  bg-white p-4 relative rounded-lg",
@@ -102,34 +118,37 @@ const OCRProjectItem = ({
             />
             About Project
           </div>
-
-          <div
-            onClick={handleEdit}
-            className="flex items-center gap-2 text-xs py-2 pl-2 pr-4 cursor-pointer font-medium text-neutral-500 hover:text-neutral-700 rounded-sm transition hover:bg-neutral-100"
-          >
-            <Image
-              width={16}
-              height={16}
-              alt="icon-edit"
-              src={"/icons/edit.svg"}
-            />
-            Edit
-          </div>
-          <div
-            onClick={(e) => {
-              e.stopPropagation();
-              handleOpenDialog();
-            }}
-            className="flex items-center gap-2 text-xs py-2 pl-2 pr-4 cursor-pointer font-medium text-neutral-500 hover:text-neutral-700 rounded-sm transition hover:bg-neutral-100"
-          >
-            <Image
-              width={16}
-              height={16}
-              alt="icon-delete"
-              src={"/icons/delete.svg"}
-            />
-            Delete
-          </div>
+          {!isView && (
+            <>
+              <div
+                onClick={handleEdit}
+                className="flex items-center gap-2 text-xs py-2 pl-2 pr-4 cursor-pointer font-medium text-neutral-500 hover:text-neutral-700 rounded-sm transition hover:bg-neutral-100"
+              >
+                <Image
+                  width={16}
+                  height={16}
+                  alt="icon-edit"
+                  src={"/icons/edit.svg"}
+                />
+                Edit
+              </div>
+              <div
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpenDialog();
+                }}
+                className="flex items-center gap-2 text-xs py-2 pl-2 pr-4 cursor-pointer font-medium text-neutral-500 hover:text-neutral-700 rounded-sm transition hover:bg-neutral-100"
+              >
+                <Image
+                  width={16}
+                  height={16}
+                  alt="icon-delete"
+                  src={"/icons/delete.svg"}
+                />
+                Delete
+              </div>
+            </>
+          )}
         </div>
       </OCRPopover>
 
@@ -152,7 +171,7 @@ const OCRProjectItem = ({
           </div>
         </div>
       </div>
-      <OCRDialog // Project metadata (after clicking "About Project")
+      <OCRDialog
         title="Project detail"
         open={openDialogInfo}
         onOpenChange={handleControlDialogInfo}

@@ -52,6 +52,7 @@
     "@types/morgan": "^1.9.10",
     "@types/node": "^24.0.3",
     "amqplib": "^0.10.8",
+    "dayjs": "^1.11.18",
     "morgan": "^1.10.1",
     "nodemon": "^3.1.10",
     "ts-node": "^10.9.2",

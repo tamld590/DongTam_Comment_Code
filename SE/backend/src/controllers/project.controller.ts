@@ -8,33 +8,37 @@ import {
   updateProjectService,
   getItemsByProjectIdService,
   getProjectMetadataService,
+  getDeletedEntitiesService,
+  restoreProjectService,
 } from "../services/project.service";
-// Tạo project trong dashboard
+import { Item } from "../models/item.model";
+import { Project } from "../models/project.model";
+//
 export const createProject = async (req: Request, res: Response) => {
-  const { name, description } = req.body;//lấy thông tin
-  const userId = (req as any).user.id;//lấy id người dùng
-  const project = await createProjectService(userId, name, description);//gọi service tạo project
-  res.status(201).json(project);//trả về kết quả
+  const { name, description } = req.body;
+  const userId = (req as any).user.id;
+  const project = await createProjectService(userId, name, description);
+  res.status(201).json(project);
 };
-// Lấy danh sách project trong dashboard
+
 export const getProjects = async (req: Request, res: Response) => {
-  const userId = (req as any).user.id;//lấy id người dùng
-  const projects = await getProjectsByUserService(userId);//gọi service lấy danh sách project
-  res.json(projects);//trả về kết quả
+  const userId = (req as any).user.id;
+  const projects = await getProjectsByUserService(userId);
+  res.json(projects);
 };
-// Lấy thông tin project theo id (tức là 1 project đã được chọn bởi người dùng)
+
 export const getProjectById = async (req: Request, res: Response) => {
-  const userId = (req as any).user.id;//lấy id người dùng
-  const project = await getProjectByIdService(req.params.id, userId);// tìm kiếm project theo id
-  if (!project) return res.status(404).json({ message: "Not found" });//trả về kết quả
-  res.json(project);//trả về kết quả
+  const userId = (req as any).user.id;
+  const project = await getProjectByIdService(req.params.id, userId);
+  if (!project) return res.status(404).json({ message: "Not found" });
+  res.json(project);
 };
-// Lấy danh sách item theo project id (tức là lấy 1 item trong cái project đã được chọn bởi người dùng)
+
 export const getItemByProjectId = async (req: Request, res: Response) => {
   try {
-    const projectId = req.params.id;// lấy id project
-    const page = parseInt(req.query.page as string) || 1;// lấy page
-    const take = parseInt(req.query.take as string) || 10;// lấy số lượng item trong 1 trang
+    const projectId = req.params.id;
+    const page = parseInt(req.query.page as string) || 1;
+    const take = parseInt(req.query.take as string) || 10;
 
     const { items, totalItems } = await getItemsByProjectIdService(
       projectId,
@@ -42,36 +46,111 @@ export const getItemByProjectId = async (req: Request, res: Response) => {
       take
     );
 
-    const totalPages = Math.ceil(totalItems / take);// tính tổng số trang
+    const totalPages = Math.ceil(totalItems / take); //
 
-    res.json({ items, totalPages });// trả về danh sách item và tổng số trang
+    res.json({ items, totalPages }); //
   } catch (error) {
-    console.error("Error in getItemByProjectId:", error);//in ra lỗi
-    res.status(500).json({ message: "Server Internal Error" });// trả về lỗi
+    console.error("Error in getItemByProjectId:", error);
+    res.status(500).json({ message: "Server Internal Error" });
   }
 };
-// Lấy thông tin metadata của project (tức là lấy thông tin metadata của 1 project đã được chọn bởi người dùng)
+
 export const getProjectMetadata = async (req: Request, res: Response) => {
   try {
-    const id = req.params.id;// lấy id project
-    const metadata = await getProjectMetadataService(id);// tìm kiếm metadata của project
+    const id = req.params.id;
+    const metadata = await getProjectMetadataService(id);
 
-    res.status(200).json(metadata);// trả về metadata
+    res.status(200).json(metadata);
   } catch {
-    res.status(500).json({ message: "Server Internal Error" });// trả về lỗi
+    res.status(500).json({ message: "Server Internal Error" });
   }
 };
-// Cập nhật thông tin project (tức là cập nhật mọi thông tin của project đã được chọn bởi người dùng)
 export const updateProject = async (req: Request, res: Response) => {
-  const userId = (req as any).user.id;// lấy id người dùng
-  const updated = await updateProjectService(req.params.id, userId, req.body);// cập nhật thông tin project thông qua id project và id người dùng
-  if (!updated) return res.status(404).json({ message: "Not found" });// trả về lỗi
-  res.json(updated);// trả về thông tin project đã được cập nhật
+  const userId = (req as any).user.id;
+  const updated = await updateProjectService(req.params.id, userId, req.body);
+  if (!updated) return res.status(404).json({ message: "Not found" });
+  res.json(updated);
 };
-// Xóa project (tức là xóa project đã được chọn bởi người dùng)
+
+export const restoreProject = async (req: Request, res: Response) => {
+  const userId = (req as any).user.id;
+  const id = req.params.id;
+  const restoreProject = await restoreProjectService(id, userId);
+  if (!restoreProject) return res.status(404).json({ message: "Store failed" });
+  res.json(restoreProject);
+};
+
+export const clearTrash = async (req: Request, res: Response) => {
+  try {
+    const userId = (req as any).user.id;
+    await Project.deleteMany({ isDelete: true, user: userId });
+    await Item.deleteMany({ isDelete: true, userId: userId });
+    return res.json({
+      success: true,
+      message: "Trash have been cleaned successfully",
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+
 export const deleteProject = async (req: Request, res: Response) => {
-  const userId = (req as any).user.id;// lấy id người dùng
-  const deleted = await deleteProjectService(req.params.id, userId);// xóa project thông qua id project và id người dùng
-  if (!deleted) return res.status(404).json({ message: "Not found" });// trả về lỗi
-  res.json({ message: "Deleted successfully" });// trả về thông tin project đã được xóa
+  try {
+    const userId = (req as any).user.id;
+    const deleted = await deleteProjectService(req.params.id, userId);
+    if (!deleted) return res.status(404).json({ message: "Not found" });
+    if (deleted.isDelete === true) {
+      res.json({ success: true, message: "Move to trash successfully!" });
+    } else {
+      res.json({ sucess: true, message: "Deleted successfully" });
+    }
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: (error as Error).message,
+    });
+  }
+};
+
+export const getDeletedEntities = async (req: Request, res: Response) => {
+  const userId = (req as any).user.id;
+  const page = parseInt(req.query.page as string) || 1;
+  const take = parseInt(req.query.take as string) || 10;
+  const sort = (req.query.take as string) || "asc";
+  const type = (req.query.type as string) || "all";
+  try {
+    const { entities, totalItems } = await getDeletedEntitiesService(
+      userId,
+      page,
+      take,
+      sort,
+      type
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Success",
+      data: {
+        entities,
+        pagination: {
+          totalItems,
+          page,
+          take,
+          totalPages: Math.ceil(totalItems / take),
+        },
+      },
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: (error as Error).message,
+    });
+  }
 };

@@ -20,7 +20,7 @@ const projectSchema = z.object({
 });
 
 type ProjectFormType = z.infer<typeof projectSchema>;
-// Định nghĩa ProjectForm component cho Create Project Screen
+
 export default function ProjectForm({ id }: { id?: string }) {
   const router = useRouter();
   const {
@@ -36,7 +36,7 @@ export default function ProjectForm({ id }: { id?: string }) {
   useEffect(() => {
     const fetchProject = async () => {
       try {
-        const res = await api.get(`/project/${id}`);//Gọi API lấy project theo id
+        const res = await api.get(`/project/${id}`);
         const data = res.data;
         console.log(data);
         reset({
@@ -57,13 +57,13 @@ export default function ProjectForm({ id }: { id?: string }) {
     try {
       if (id !== undefined) {
         // Update mode
-        await api.put(`/project/${id}`, data);//Gọi API cập nhật project theo id
+        await api.put(`/project/${id}`, data);
         toast.success("Project has been updated", {
           description: formatCurrentDateTime(),
         });
       } else {
         // Create mode
-        await api.post("/project", data);//Gọi API tạo project
+        await api.post("/project", data);
         toast.success("Project has been created", {
           description: formatCurrentDateTime(),
         });
@@ -74,7 +74,7 @@ export default function ProjectForm({ id }: { id?: string }) {
     }
   };
 
-  return (//trang tạo project hoặc chỉnh sửa project (Phần form của Create Project Screen)
+  return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <div>
         <label className="block text-sm mb-2 font-semibold">

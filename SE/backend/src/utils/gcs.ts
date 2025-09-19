@@ -4,37 +4,37 @@ import { promisify } from "util";
 import { v4 as uuidv4 } from "uuid";
 
 const writeFileAsync = promisify(fs.writeFile);
-// lưu trữ dạng local
+
 export const uploadBufferToLocal = async (
-  buffer: Buffer,// buffer
-  originalName: string,// tên tệp
-  mimeType: string// định dạng tệp
+  buffer: Buffer,
+  originalName: string,
+  mimeType: string
 ): Promise<string> => {
   try {
     if (!buffer || buffer.length === 0) {
-      throw new Error("Buffer is empty or invalid");// thông báo lỗi
+      throw new Error("Buffer is empty or invalid");
     }
 
-    const ext = path.extname(originalName).toLowerCase();// xác định định dạng tệp
-    let folder = ext === ".png" ? "png" : ext === ".pdf" ? "pdfs" : "others"; // xác định folder là dạng tệp nào
+    const ext = path.extname(originalName).toLowerCase();
+    let folder = ext === ".png" ? "png" : ext === ".pdf" ? "pdfs" : "others";
 
-    const folderPath = path.join(process.cwd(), "public", folder);// xác định đường dẫn folder
+    const folderPath = path.join(process.cwd(), "public", folder);
     if (!fs.existsSync(folderPath)) {
-      console.log(`Creating directory: ${folderPath}`);// in ra thông tin file
-      fs.mkdirSync(folderPath, { recursive: true });// tạo folder
+      console.log(`Creating directory: ${folderPath}`);
+      fs.mkdirSync(folderPath, { recursive: true });
     }
 
-    const filename = `${uuidv4()}${ext}`;// tạo tên file
-    const filePath = path.join(folderPath, filename);// đường dẫn file
+    const filename = `${uuidv4()}${ext}`;
+    const filePath = path.join(folderPath, filename);
 
-    console.log(`Writing file to: ${filePath}, buffer size: ${buffer.length}`);// in ra thông tin file
-    await writeFileAsync(filePath, buffer);// ghi file
-    console.log("Saved file at:", filePath);// in ra thông tin file
+    console.log(`Writing file to: ${filePath}, buffer size: ${buffer.length}`);
+    await writeFileAsync(filePath, buffer);
+    console.log("Saved file at:", filePath);
 
-    const fileUrl = `http://localhost:5000/static/${folder}/${filename}`;// url của file
-    return fileUrl;// trả về url của file
+    const fileUrl = `http://localhost:5000/static/${folder}/${filename}`;
+    return fileUrl;
   } catch (error) {
-    console.error("Error in uploadBufferToLocal:", error);// thông báo lỗi
+    console.error("Error in uploadBufferToLocal:", error);
     throw error;
   }
 };

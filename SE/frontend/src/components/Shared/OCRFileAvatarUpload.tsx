@@ -8,7 +8,7 @@ interface IProps {
   value?: File;
   onChange: (value: File) => void;
 }
-// User's avatar upload component
+
 const OCRFileAvatarUpload = ({
   preview,
   disabled,
@@ -37,7 +37,7 @@ const OCRFileAvatarUpload = ({
     }
   };
 
-  return (//User's avatar at bottom left of Dashboard Screen, bottom of the Sidebar
+  return (
     <div className="relative w-[210px] h-[210px] bg-neutral-300 rounded-full flex justify-center items-center">
       <Image
         width={200}

@@ -14,7 +14,7 @@ export const SUCCESS_CODE = {
 };
 
 export const SUCCESS_MESSAGE = {
-  OK: "Success",
+  OK: "Sucess",
   CREATED: "Created",
 };
 

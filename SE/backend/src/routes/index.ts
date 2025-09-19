@@ -6,21 +6,15 @@ import itemRouter from "./item/item.route";
 import uploadRouter from "./upload/upload.route";
 import adminRouter from "./admin";
 import resultRouter from "./result/result.route";
-
+// Xử lý các route liên quan đến các routes chính
 const router = Router();
-//router auth
-router.use(authRouter);
-//router user
-router.use(userRouter);
-//router result
-router.use(resultRouter);
-//router project
-router.use(projectRouter);
-//router item
-router.use(itemRouter);
-//router upload
-router.use(uploadRouter);
-//router admin
-router.use("/admin", adminRouter);
+
+router.use(authRouter);//Route authentication
+router.use(userRouter);//Route user
+router.use(resultRouter);//Route result
+router.use(projectRouter);//Route project
+router.use(itemRouter);//Route item
+router.use(uploadRouter);//Route upload
+router.use("/admin", adminRouter);//Route admin
 
 export default router;

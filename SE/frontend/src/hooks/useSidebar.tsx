@@ -1,28 +1,16 @@
 import Image from "next/image";
 import React, { ReactNode } from "react";
 
-/**
- * Interface định nghĩa cấu trúc của một mục trong thanh sidebar
- */
 export interface ISidebarItem {
-  title: string;         // Tiêu đề hiển thị của mục
-  url: string;           // Đường dẫn URL khi click vào mục
-  icon: ReactNode;       // Biểu tượng mặc định
-  iconActive: ReactNode; // Biểu tượng khi mục được chọn
+  title: string;
+  url: string;
+  icon: ReactNode;
+  iconActive: ReactNode;
 }
-
-/**
- * Custom hook để quản lý dữ liệu hiển thị trên thanh sidebar
- * @param role - Vai trò của người dùng để xác định các mục hiển thị phù hợp
- * @returns Đối tượng chứa danh sách các mục sidebar
- */
 const useSidebar = ({ role }: { role: string }) => {
-  // Danh sách các mục trong sidebar, thay đổi dựa trên vai trò người dùng
   const sidebarItems: ISidebarItem[] =
-    // Nếu là admin (role = "000"), hiển thị menu admin
     role === "000"
       ? [
-          // Mục Dashboard dành cho admin
           {
             title: "Dashboard Admin",
             url: "/admin/dashboard",
@@ -39,11 +27,10 @@ const useSidebar = ({ role }: { role: string }) => {
                 height={24}
                 width={24}
                 src={"/icons/icon-dashboard-active.svg"}
-                alt="dashboard-icon-active"
+                alt="dashboard-icon"
               />
             ),
           },
-          // Mục quản lý tài khoản admin
           {
             title: "Account Admin",
             url: "/admin/account",
@@ -60,14 +47,12 @@ const useSidebar = ({ role }: { role: string }) => {
                 height={24}
                 width={24}
                 src={"/icons/icon-account-active.svg"}
-                alt="account-icon-active"
+                alt="account-icon"
               />
             ),
           },
         ]
-      : // Nếu không phải admin, hiển thị menu thông thường
-        [
-          // Mục Dashboard cho người dùng thông thường
+      : [
           {
             title: "Dashboard",
             url: "/project",
@@ -84,11 +69,10 @@ const useSidebar = ({ role }: { role: string }) => {
                 height={24}
                 width={24}
                 src={"/icons/icon-dashboard-active.svg"}
-                alt="dashboard-icon-active"
+                alt="dashboard-icon"
               />
             ),
           },
-          // Mục tài khoản cá nhân
           {
             title: "Account",
             url: "/account",
@@ -105,11 +89,10 @@ const useSidebar = ({ role }: { role: string }) => {
                 height={24}
                 width={24}
                 src={"/icons/icon-account-active.svg"}
-                alt="account-icon-active"
+                alt="account-icon"
               />
             ),
           },
-          // Mục thùng rác
           {
             title: "Trash",
             url: "/trash",
@@ -126,11 +109,10 @@ const useSidebar = ({ role }: { role: string }) => {
                 height={24}
                 width={24}
                 src={"/icons/icon-trash-active.svg"}
-                alt="trash-icon-active"
+                alt="trash-active-icon"
               />
             ),
           },
-          // Mục lưu trữ
           {
             title: "Storage",
             url: "/storage",
@@ -147,13 +129,11 @@ const useSidebar = ({ role }: { role: string }) => {
                 height={24}
                 width={24}
                 src={"/icons/icon-storage-active.svg"}
-                alt="storage-icon-active"
+                alt="account-icon"
               />
             ),
           },
         ];
-
-  // Trả về danh sách các mục sidebar để sử dụng trong component
   return {
     sidebarItems,
   };

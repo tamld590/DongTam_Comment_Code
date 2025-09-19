@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ReactNode } from "react";
 import { Toaster } from "../ui/sonner";
-//Trang đăng nhập, đăng ký
+
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return (//Sign In Screen and Sign Up Screen
+  return (
     <div className="min-h-screen flex">
       {/* Left Panel: dynamic content (form) */}
       <div className="w-full relative md:static md:w-1/2 flex flex-col justify-center items-center bg-gray-100 p-8">
@@ -50,7 +50,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             description: "text-xs text-neutral-500",
           },
         }}
-      />{/* Chỗ hiển thị thông báo */}
+      />
     </div>
   );
 }

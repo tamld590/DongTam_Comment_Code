@@ -1,5 +1,5 @@
 import { Schema, model, Document } from "mongoose";
-// định nghĩa interface cho result
+//định nghĩa interface cho result
 export interface IResult extends Document {
   fieldType: string;
   name: string;
@@ -12,7 +12,7 @@ export interface IResult extends Document {
   editedValue: any;
   status: string;
 }
-// định nghĩa schema cho collection result
+//khởi tạo schema cho collection Result
 const ResultFieldSchema = new Schema<IResult>(
   {
     fieldType: {
@@ -32,5 +32,6 @@ const ResultFieldSchema = new Schema<IResult>(
   },
   { timestamps: true }
 );
-// export collection Result ra để sử dụng
+
+//export collection cho Result ra database
 export const Result = model<IResult>("Result", ResultFieldSchema);

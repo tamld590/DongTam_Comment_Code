@@ -1,5 +1,6 @@
+// models/item.model.ts
 import { Schema, model } from "mongoose";
-// định nghĩa schema cho item
+//Khởi tạo schema
 const ItemSchema = new Schema(
   {
     project: { type: Schema.Types.ObjectId, ref: "Project", required: true },
@@ -36,6 +37,7 @@ const ItemSchema = new Schema(
     deleteDate: {
       type: Date,
     },
+    userId: { type: Schema.Types.ObjectId, ref: "User", required: true },
     modelResponseRaw: {
       type: Schema.Types.Mixed,
       default: null,
@@ -45,5 +47,5 @@ const ItemSchema = new Schema(
     timestamps: true,
   }
 );
-// export collection Item ra để sử dụng
+//export collection cho Item ra database
 export const Item = model("Item", ItemSchema);

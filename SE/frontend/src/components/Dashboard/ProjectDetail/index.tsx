@@ -19,7 +19,7 @@ import { IItemMap } from "@/types/item";
 import { formatDateTimeVN, formatDuration } from "@/utils/utils";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation"; // ✅ Dùng hook đúng cho App Router
+import { useParams, usePathname, useSearchParams } from "next/navigation"; // ✅ Dùng hook đúng cho App Router
 import React, { useEffect, useState } from "react";
 import { BarLoader, FadeLoader } from "react-spinners";
 import { toast } from "sonner";
@@ -38,6 +38,8 @@ const ProjectDetail = () => {
   const [value, setValue] = useState<File[]>();
   const [modalUploadOpen, setModalUploadOpen] = useState<boolean>(false);
   const { page, pageSize, setPageSize, setPage } = usePagination();
+  const pathname = usePathname();
+  const isAdmin = pathname.includes("admin/account");
   const { loading, itemList, totalPages, fetch } = useProjectItem({
     id,
     page: page,
@@ -71,11 +73,11 @@ const ProjectDetail = () => {
     if (!value || value.length === 0) return;
 
     try {
-      setLoadingUploadFile(true);// Bật loading khi upload file
-      // Nơi thực thi gọi API upload file
+      setLoadingUploadFile(true);
+
       const uploadResults = await Promise.all(
         value.map(async (file) => {
-          const response = await uploadFileService(file);// thực thi gọi API upload file
+          const response = await uploadFileService(file);
 
           return {
             name: file.name,
@@ -83,7 +85,7 @@ const ProjectDetail = () => {
             pdfUrl: response.pdfUrl,
             pages: response.pages,
             imageUrls: response.imageUrls,
-          };// trả về thông tin file đã upload
+          };
         })
       );
 
@@ -96,9 +98,9 @@ const ProjectDetail = () => {
             name: fileData.name,
             pages: fileData.pages,
             size: fileData.size,
-          })// thực thi gọi API tạo item
+          })
         )
-      );// thực thi upload tệp lên rồi tạo item
+      );
 
       toast.success(`File(s) uploaded successfully`, {
         description: `${value.length} file(s) uploaded`,
@@ -115,7 +117,7 @@ const ProjectDetail = () => {
 
   const handleDeleteItem = async (id: string) => {
     try {
-      await deleteItemById(id);// thực thi gọi API xóa item
+      await deleteItemById(id);
       toast.success("Delete item successfully");
     } catch {
       toast.error("Something went wrong");
@@ -124,11 +126,11 @@ const ProjectDetail = () => {
     }
   };
   const handlePageSizeChange = (newPage: number) => {
-    setPageSize(newPage);// thay đổi số lượng item mỗi trang
+    setPageSize(newPage);
   };
 
   const handlePageChange = (newPage: number) => {
-    setPage(newPage);// thay đổi trang hiện tại
+    setPage(newPage);
   };
 
   const handleExportFile = async (data: IItemMap) => {
@@ -183,36 +185,36 @@ const ProjectDetail = () => {
           if (tableRows.length > 0) {
             // Header từ keys đầu tiên của table
             const tableHeaders = Object.keys(tableRows[0]);
-            sheetRows.push(tableHeaders);// Thêm header của table vào sheet
+            sheetRows.push(tableHeaders);
 
             // Rows
             tableRows.forEach((row) => {
-              sheetRows.push(tableHeaders.map((key) => row[key] ?? ""));// Thêm row của table vào sheet
+              sheetRows.push(tableHeaders.map((key) => row[key] ?? ""));
             });
           }
 
-          const sheet = utils.aoa_to_sheet(sheetRows);// Chuyển sheetRows thành sheet
-          utils.book_append_sheet(workbook, sheet, `Page ${page + 1}`);// Thêm sheet vào workbook
+          const sheet = utils.aoa_to_sheet(sheetRows);
+          utils.book_append_sheet(workbook, sheet, `Page ${page + 1}`);
         }
       } catch (err) {
         console.error(`Error loading page ${page}:`, err);
       }
     }
-    const baseName = data.fileName.split(".").slice(0, -1).join(".");// Tách tên file
-    const fileName = `${baseName}.xlsx`;// Tạo tên file
+    const baseName = data.fileName.split(".").slice(0, -1).join(".");
+    const fileName = `${baseName}.xlsx`;
 
     if (workbook.SheetNames.length === 0) {
       console.warn("No data found to export.");
       return;
     }
 
-    const buffer = write(workbook, { type: "array", bookType: "xlsx" });// Chuyển workbook thành buffer
+    const buffer = write(workbook, { type: "array", bookType: "xlsx" });
     const blob = new Blob([buffer], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     });
-    saveAs(blob, fileName);// Lưu file
+    saveAs(blob, fileName);
   };
-  // Header row for items(Các header cho items và các row thông tin của items)(Invoice Management Screen)
+
   const getRows = () => {
     const headers: ITableHeader<IItemMap>[] = [
       {
@@ -323,9 +325,9 @@ const ProjectDetail = () => {
                 />
               }
             >
-              <OCRProjectDetail data={data} />
+              <OCRProjectDetail data={data} isAdmin={isAdmin} />
             </OCRDialog>
-            {/* đơn xác thực export */}
+
             <OCRDialog
               title="Choose export format"
               description="Export your OCR result. You can download the
@@ -354,34 +356,35 @@ const ProjectDetail = () => {
                 </>
               }
             />
-
-            <OCRDialog // Remove Confirm Screen
-              title="Are you absolutely sure?"
-              description="This action cannot be undone. This will permanently delete your item and remove your data from our servers."
-              trigger={
-                <Image
-                  src={"/icons/delete.svg"}
-                  height={16}
-                  width={16}
-                  alt="delete-icon"
-                  className="cursor-pointer"
-                />
-              }
-              classNameFooter="flex justify-end sm:justify-end items-start"
-              footer={
-                <>
-                  <DialogClose className="p-2 px-4 border rounded-lg border-neutral-950 hover:bg-neutral-100 transition">
-                    Cancel
-                  </DialogClose>
-                  <DialogClose
-                    className="p-2 px-4 bg-neutral-950 text-white hover:bg-neutral-800 transition rounded-lg"
-                    onClick={() => handleDeleteItem(data._id)}
-                  >
-                    Continue
-                  </DialogClose>
-                </>
-              }
-            />
+            {!isAdmin && (
+              <OCRDialog
+                title="Are you absolutely sure?"
+                description="This action cannot be undone. This will permanently delete your item and remove your data from our servers."
+                trigger={
+                  <Image
+                    src={"/icons/delete.svg"}
+                    height={16}
+                    width={16}
+                    alt="delete-icon"
+                    className="cursor-pointer"
+                  />
+                }
+                classNameFooter="flex justify-end sm:justify-end items-start"
+                footer={
+                  <>
+                    <DialogClose className="p-2 px-4 border rounded-lg border-neutral-950 hover:bg-neutral-100 transition">
+                      Cancel
+                    </DialogClose>
+                    <DialogClose
+                      className="p-2 px-4 bg-neutral-950 text-white hover:bg-neutral-800 transition rounded-lg"
+                      onClick={() => handleDeleteItem(data._id)}
+                    >
+                      Continue
+                    </DialogClose>
+                  </>
+                }
+              />
+            )}
           </div>
         ),
         renderHeader: (label) => <OCRHeaderCellTable label={label} />,
@@ -390,7 +393,7 @@ const ProjectDetail = () => {
     return headers;
   };
 
-  return (//Trang thông tin về Project (Invoice Management Screen)
+  return (
     <OCRContainer>
       <div className="flex flex-col gap-4">
         <div className="flex gap-2 text-xl font-medium text-neutral-950 items-center mb-4">
@@ -409,7 +412,7 @@ const ProjectDetail = () => {
         <div className="w-full flex justify-center p-2">
           <FadeLoader />
         </div>
-      ) : (//Trang thông tin về Project (Blue Container at top of Invoice Management Screen)
+      ) : (
         <>
           <div className="bg-blue-700 px-10 py-3 pb-10 rounded-t-xl relative">
             <div className="w-full flex items-center gap-4">
@@ -465,24 +468,26 @@ const ProjectDetail = () => {
             </div>
             <div className="absolute left-0 top-10 flex bg-white w-full  rounded-xl">
               <div className=" flex flex-col gap-6 px-2 py-4 items-end w-full">
-                <OCRDialog
-                  open={modalUploadOpen}
-                  onOpenChange={handleOpen}
-                  title="Upload file"
-                  trigger={
-                    <Button className="bg-blue-500 cursor-pointer hover:bg-blue-600 transition">
-                      Add files
-                    </Button>
-                  }
-                  classNameFooter="hidden"
-                >
-                  <OCRFileUpload
-                    value={value}
-                    loading={loadingUploadFile}
-                    onChange={(files) => setValue(files)}
-                    onSubmit={onSubmitFileUpload}
-                  />
-                </OCRDialog>
+                {!isAdmin && (
+                  <OCRDialog
+                    open={modalUploadOpen}
+                    onOpenChange={handleOpen}
+                    title="Upload file"
+                    trigger={
+                      <Button className="bg-blue-500 cursor-pointer hover:bg-blue-600 transition">
+                        Add files
+                      </Button>
+                    }
+                    classNameFooter="hidden"
+                  >
+                    <OCRFileUpload
+                      value={value}
+                      loading={loadingUploadFile}
+                      onChange={(files) => setValue(files)}
+                      onSubmit={onSubmitFileUpload}
+                    />
+                  </OCRDialog>
+                )}
 
                 <OCRTablePagination
                   headers={getRows()}

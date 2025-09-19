@@ -1,4 +1,3 @@
-//Edit Project Screen
 import EditProjectPage from "@/components/Dashboard/Edit";
 import React from "react";
 

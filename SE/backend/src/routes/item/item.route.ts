@@ -1,15 +1,21 @@
 import { Router } from "express";
 import { asyncHandler } from "../../helpers/auth.helper";
-import { createItem, deleteItem, getItemById, getResultByItemId } from "../../controllers/item.controller";
-
+import {
+  restoreDeleteItem,
+  createItem,
+  deleteItem,
+  getItemById,
+  getResultByItemId,
+  getItemStorage,
+} from "../../controllers/item.controller";
+// Xử lý các route liên quan đến item
 const itemRouter = Router();
-// route tạo item xử lý bất đồng bộ
-itemRouter.post("/item", asyncHandler(createItem));
-// route lấy item theo id xử lý bất đồng bộ
-itemRouter.get("/item/:id", asyncHandler(getItemById));
-// route xóa item theo id xử lý bất đồng bộ
-itemRouter.delete("/item/:id", asyncHandler(deleteItem));
-// route lấy result theo item id xử lý bất đồng bộ
-itemRouter.get("/item/:id/result", asyncHandler(getResultByItemId))
+
+itemRouter.post("/item", asyncHandler(createItem));//Route tạo item
+itemRouter.get("/item/storage", asyncHandler(getItemStorage));//Route lấy thông tin storage
+itemRouter.get("/item/:id", asyncHandler(getItemById));//Route lấy thông tin item theo id
+itemRouter.delete("/item/:id", asyncHandler(deleteItem));//Route xóa item
+itemRouter.get("/item/:id/result", asyncHandler(getResultByItemId));//Route lấy thông tin result theo id item
+itemRouter.put("/item/restore/:id", asyncHandler(restoreDeleteItem));//Route khôi phục item đã xóa
 
 export default itemRouter;

@@ -7,16 +7,13 @@ import dashboardRouter from "./dashboard/dashboard.route";
 import accountRouter from "./account/account.route";
 import settingRouter from "./setting/setting.route";
 
+// Xử lý các route liên quan đến các routes của admin
 const adminRouter = Router();
-// middleware xác thực người dùng
-adminRouter.use(authenticate);
-// middleware xác thực quản trị viên
+
+adminRouter.use(authenticate);//Áp dụng middleware authentication cho tất cả các route của admin
 adminRouter.use(adminAuthenticate);
-// route dashboard
 adminRouter.use(dashboardRouter);
-// route tài khoản
 adminRouter.use(accountRouter);
-// route setting
 adminRouter.use(settingRouter);
 
 export default adminRouter;

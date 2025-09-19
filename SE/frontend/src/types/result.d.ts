@@ -1,4 +1,3 @@
-// Giao diện cho result response
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface IResultResponse {
   fieldType: "TEXT" | "TABLE";

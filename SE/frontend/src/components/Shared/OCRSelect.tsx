@@ -25,12 +25,15 @@ export function OCRSelect({
   options,
 }: IProps) {
   const [selectedValue, setSelectedValue] = React.useState<string | undefined>(
-    defaultValue || value || undefined
+    defaultValue || value || ""
   );
 
   React.useEffect(() => {
-    setSelectedValue(value);
+    if (value !== undefined) {
+      setSelectedValue(value);
+    }
   }, [value]);
+
 
   const handleValueChange = (value: string) => {
     setSelectedValue(value);
@@ -44,8 +47,8 @@ export function OCRSelect({
       value={selectedValue}
       onValueChange={handleValueChange}
     >
-      <SelectTrigger className="w-[180px]">
-        <SelectValue placeholder="Select a fruit" />
+      <SelectTrigger className="w-[100px] bg-white">
+        <SelectValue placeholder={value} />
       </SelectTrigger>
       <SelectContent>
         {options?.length > 0 && (

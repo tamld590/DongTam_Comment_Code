@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Skeleton } from "../ui/skeleton";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-// Định nghĩa LandingPage component cho Start Screen (Trang chủ sau khi vô link localhost)
+
 export default function Home() {
   const [name, setName] = useState<string>();
   const [role, setRole] = useState<string>();
@@ -15,28 +15,28 @@ export default function Home() {
   useEffect(() => {
     const fetch = () => {
       setLoading(true);
-      const accessToken = localStorage.getItem("accessToken");// Lấy accessToken từ localStorage
-      const userInfo = localStorage.getItem("userInfo");// Lấy userInfo từ localStorage
+      const accessToken = localStorage.getItem("accessToken");
+      const userInfo = localStorage.getItem("userInfo");
       if (userInfo && accessToken) {
-        const userName = JSON.parse(userInfo).name;// Lấy userName từ userInfo
-        const role = JSON.parse(userInfo).role;// Lấy role từ userInfo
-        setRole(role);// Set role vào state
+        const userName = JSON.parse(userInfo).name;
+        const role = JSON.parse(userInfo).role;
+        setRole(role);
         setName(userName);
       }
     };
 
     setTimeout(() => {
-      fetch();// Gọi hàm fetch
-      setLoading(false);// Set loading thành false
+      fetch();
+      setLoading(false);
     }, 1000);
   }, [name]);
 
   const handleLogout = () => {
-    localStorage.clear();// Xóa localStorage
+    localStorage.clear();
     window.location.reload();
   };
 
-  return (//Start Screen
+  return (
     <main className="min-h-screen bg-gradient-to-b from-[#0d1b2a] to-[#1b263b] text-white">
       {/* Header */}
       <header className="flex justify-between items-center px-10 py-6">

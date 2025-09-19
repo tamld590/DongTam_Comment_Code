@@ -1,7 +1,7 @@
 // components/AnimatedPage.tsx
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
-//Loading Animation
+
 const pageVariants = {
   initial: { opacity: 0, x: 50 },
   animate: { opacity: 1, x: 0 },

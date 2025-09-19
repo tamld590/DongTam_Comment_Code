@@ -6,7 +6,7 @@ import { IResultResponse } from "@/types/result";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
-const useItemDetail = ({ id, page }: { id: string; page: number }) => {
+const useItemDetail = ({ id, page }: { id?: string; page: number }) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [isPageEdited, setIsPageEdited] = useState<boolean>(true);
   const [resultList, setResultList] = useState<IResultResponse[]>([]);

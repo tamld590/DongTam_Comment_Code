@@ -1,4 +1,3 @@
-//Create Project Screen
 import CreateProjectPage from "@/components/Dashboard/Create";
 import React from "react";
 

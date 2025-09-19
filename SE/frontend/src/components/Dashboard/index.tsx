@@ -9,14 +9,15 @@ import useProject from "@/hooks/useProject";
 import { Skeleton } from "../ui/skeleton";
 import { deleteProjectById } from "@/services/project.service";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const Dashboard = () => {
   const router = useRouter();
-
+  const params = useParams();
+  const id = params.id as string;
   const [cardDisplay, setCardDisplay] = useState<"card" | "horizontal">();
-  const { projectList, loading, fetch } = useProject();
+  const { projectList, loading, fetch } = useProject(id);
 
   useEffect(() => {
     const user = localStorage.getItem("userInfo");
@@ -51,7 +52,7 @@ const Dashboard = () => {
       toast.error("Something went wrong");
     }
   };
-  return (//Dashboard (Dashboard Screen)
+  return (
     <OCRContainer>
       <div className="flex flex-col items-center">
         <div className="w-full flex items-center justify-between">
@@ -102,9 +103,11 @@ const Dashboard = () => {
                 />
               </button>
             </div>
-            <Button className="bg-blue-500 hover:bg-blue-600 transition cursor-pointer">
-              <Link href={"/project/create"}>Create project</Link>
-            </Button>
+            {!id && (
+              <Button className="bg-blue-500 hover:bg-blue-600 transition cursor-pointer">
+                <Link href={"/project/create"}>Create project</Link>
+              </Button>
+            )}
           </div>
         </div>
         {loading ? (
@@ -126,6 +129,7 @@ const Dashboard = () => {
             {projectList?.map((item) => (
               <OCRProjectItem
                 key={item._id}
+                isView={id !== undefined}
                 item={item}
                 isAlignVertical={cardDisplay !== "card"}
                 onDelete={handleDelete}

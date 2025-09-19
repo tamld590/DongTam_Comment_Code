@@ -1,11 +1,10 @@
 import express from "express";
 import { login, register } from "../../controllers/auth.controller";
 import { asyncHandler } from "../../helpers/auth.helper";
-
+// Xử lý các route liên quan đến authentication
 const authRouter = express.Router();
-// route đăng ký xử lý bất đồng bộ
-authRouter.post("/register", asyncHandler(register));
-// route đăng nhập xử lý bất đồng bộ
-authRouter.post("/login", asyncHandler(login));
+
+authRouter.post("/register", asyncHandler(register));//Route đăng ký
+authRouter.post("/login", asyncHandler(login));//Route đăng nhập
 
 export default authRouter;
