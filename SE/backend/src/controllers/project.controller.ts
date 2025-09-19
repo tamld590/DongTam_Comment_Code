@@ -11,23 +11,23 @@ import {
 } from "../services/project.service";
 // Tạo project trong dashboard
 export const createProject = async (req: Request, res: Response) => {
-  const { name, description } = req.body;
-  const userId = (req as any).user.id;
-  const project = await createProjectService(userId, name, description);
-  res.status(201).json(project);
+  const { name, description } = req.body;//lấy thông tin
+  const userId = (req as any).user.id;//lấy id người dùng
+  const project = await createProjectService(userId, name, description);//gọi service tạo project
+  res.status(201).json(project);//trả về kết quả
 };
 // Lấy danh sách project trong dashboard
 export const getProjects = async (req: Request, res: Response) => {
-  const userId = (req as any).user.id;
-  const projects = await getProjectsByUserService(userId);
-  res.json(projects);
+  const userId = (req as any).user.id;//lấy id người dùng
+  const projects = await getProjectsByUserService(userId);//gọi service lấy danh sách project
+  res.json(projects);//trả về kết quả
 };
 // Lấy thông tin project theo id (tức là 1 project đã được chọn bởi người dùng)
 export const getProjectById = async (req: Request, res: Response) => {
-  const userId = (req as any).user.id;
+  const userId = (req as any).user.id;//lấy id người dùng
   const project = await getProjectByIdService(req.params.id, userId);// tìm kiếm project theo id
-  if (!project) return res.status(404).json({ message: "Not found" });
-  res.json(project);
+  if (!project) return res.status(404).json({ message: "Not found" });//trả về kết quả
+  res.json(project);//trả về kết quả
 };
 // Lấy danh sách item theo project id (tức là lấy 1 item trong cái project đã được chọn bởi người dùng)
 export const getItemByProjectId = async (req: Request, res: Response) => {
@@ -46,8 +46,8 @@ export const getItemByProjectId = async (req: Request, res: Response) => {
 
     res.json({ items, totalPages });// trả về danh sách item và tổng số trang
   } catch (error) {
-    console.error("Error in getItemByProjectId:", error);
-    res.status(500).json({ message: "Server Internal Error" });
+    console.error("Error in getItemByProjectId:", error);//in ra lỗi
+    res.status(500).json({ message: "Server Internal Error" });// trả về lỗi
   }
 };
 // Lấy thông tin metadata của project (tức là lấy thông tin metadata của 1 project đã được chọn bởi người dùng)
