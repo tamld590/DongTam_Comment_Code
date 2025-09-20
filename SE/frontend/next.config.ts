@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-
+//Cấu hình next.config.ts
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
@@ -11,12 +11,12 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "localhost",
         port: "5000", // port backend
-        pathname: "/static/**",
+        pathname: "/static/**",//Đường dẫn folder chứa ảnh
       },
     ],
   },
   eslint: {
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: true,//Bỏ qua lỗi eslint trong quá trình build
   },
 };
 

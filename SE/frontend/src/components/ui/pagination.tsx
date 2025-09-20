@@ -7,7 +7,12 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
-
+/**
+ * Component Pagination
+ * - Component gốc để tạo thanh phân trang
+ * - Cung cấp ngữ cảnh và bố cục cơ bản
+ * - Hỗ trợ tùy chỉnh className và các thuộc tính khác của thẻ nav
+ */
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
@@ -19,7 +24,12 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
     />
   )
 }
-
+/**
+ * Component PaginationContent
+ * - Container chứa các phần tử phân trang
+ * - Quản lý bố cục và khoảng cách giữa các nút
+ * - Hỗ trợ tùy chỉnh thông qua className
+ */
 function PaginationContent({
   className,
   ...props
@@ -32,16 +42,30 @@ function PaginationContent({
     />
   )
 }
-
+/**
+ * Component PaginationItem
+ * - Đại diện cho một mục trong thanh phân trang
+ * - Có thể chứa PaginationLink, PaginationEllipsis, v.v.
+ * - Hỗ trợ tùy chỉnh thông qua className
+ */
 function PaginationItem({ ...props }: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />
 }
-
+/**
+ * Props cho component PaginationLink
+ * @property {boolean} [isActive] - Trạng thái active của nút phân trang
+ * @property {string} [size] - Kích thước của nút (kế thừa từ Button)
+ */
 type PaginationLinkProps = {
   isActive?: boolean
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
   React.ComponentProps<"a">
-
+/**
+ * Component PaginationLink
+ * - Tạo một liên kết phân trang có thể nhấn
+ * - Tự động thay đổi style khi ở trạng thái active
+ * - Hỗ trợ các thuộc tính của thẻ a và Button
+ */
 function PaginationLink({
   className,
   isActive,
@@ -64,7 +88,12 @@ function PaginationLink({
     />
   )
 }
-
+/**
+ * Component PaginationPrevious
+ * - Nút điều hướng về trang trước
+ * - Tự động vô hiệu hóa khi ở trang đầu tiên
+ * - Bao gồm icon mũi tên trái
+ */
 function PaginationPrevious({
   className,
   ...props
@@ -81,7 +110,12 @@ function PaginationPrevious({
     </PaginationLink>
   )
 }
-
+/**
+ * Component PaginationNext
+ * - Nút điều hướng đến trang tiếp theo
+ * - Tự động vô hiệu hóa khi ở trang cuối cùng
+ * - Bao gồm icon mũi tên phải
+ */
 function PaginationNext({
   className,
   ...props
@@ -98,7 +132,12 @@ function PaginationNext({
     </PaginationLink>
   )
 }
-
+/**
+ * Component PaginationEllipsis
+ * - Hiển thị dấu ba chấm (...) khi có nhiều trang
+ * - Dùng để chỉ ra rằng còn nhiều trang không hiển thị
+ * - Hữu ích cho việc phân trang lớn
+ */
 function PaginationEllipsis({
   className,
   ...props

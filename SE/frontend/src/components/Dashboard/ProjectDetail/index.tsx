@@ -30,6 +30,7 @@ import { saveAs } from "file-saver";
 import { IResultResponse } from "@/types/result";
 import { DialogClose } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
+//Hiển thị trang chi tiết lên screen
 const ProjectDetail = () => {
   const searchParams = useSearchParams();
   const params = useParams();

@@ -6,12 +6,22 @@ import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
+/**
+ * Component AlertDialog chính - Root component của hộp thoại cảnh báo
+ * - Quản lý trạng thái mở/đóng của dialog
+ * - Cung cấp ngữ cảnh cho các component con
+ */
 function AlertDialog({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
 }
 
+/**
+ * Component AlertDialogTrigger - Nút kích hoạt hiển thị dialog
+ * - Thường là một button mà khi click sẽ mở dialog
+ * - Có thể là bất kỳ element nào có thể tương tác
+ */
 function AlertDialogTrigger({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
@@ -20,6 +30,11 @@ function AlertDialogTrigger({
   )
 }
 
+/**
+ * Component AlertDialogPortal - Render dialog ra khỏi DOM gốc
+ * - Đảm bảo dialog luôn hiển thị đúng vị trí
+ * - Thường được sử dụng nội bộ bởi AlertDialogContent
+ */
 function AlertDialogPortal({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Portal>) {
@@ -28,6 +43,11 @@ function AlertDialogPortal({
   )
 }
 
+/**
+ * Component AlertDialogOverlay - Lớp phủ mờ phía sau dialog
+ * - Tạo hiệu ứng tập trung vào dialog
+ * - Tự động đóng dialog khi click vào overlay (tùy cấu hình)
+ */
 function AlertDialogOverlay({
   className,
   ...props
@@ -44,6 +64,12 @@ function AlertDialogOverlay({
   )
 }
 
+/**
+ * Component AlertDialogContent - Nội dung chính của dialog
+ * - Chứa toàn bộ nội dung hiển thị trong dialog
+ * - Tự động căn giữa màn hình
+ * - Có hiệu ứng mở/đóng mượt mà
+ */
 function AlertDialogContent({
   className,
   ...props
@@ -63,6 +89,11 @@ function AlertDialogContent({
   )
 }
 
+/**
+ * Component AlertDialogHeader - Phần đầu của dialog
+ * - Thường chứa tiêu đề và mô tả
+ * - Căn chỉnh nội dung theo chiều dọc
+ */
 function AlertDialogHeader({
   className,
   ...props
@@ -76,6 +107,11 @@ function AlertDialogHeader({
   )
 }
 
+/**
+ * Component AlertDialogFooter - Phần chân của dialog
+ * - Thường chứa các nút hành động (xác nhận/hủy)
+ * - Tự động đảo thứ tự các nút trên mobile để nút chính nằm dưới cùng
+ */
 function AlertDialogFooter({
   className,
   ...props
@@ -92,6 +128,11 @@ function AlertDialogFooter({
   )
 }
 
+/**
+ * Component AlertDialogTitle - Tiêu đề của dialog
+ * - Hiển thị văn bản tiêu đề nổi bật
+ * - Có thể tùy chỉnh kiểu dáng
+ */
 function AlertDialogTitle({
   className,
   ...props
@@ -105,6 +146,11 @@ function AlertDialogTitle({
   )
 }
 
+/**
+ * Component AlertDialogDescription - Mô tả chi tiết
+ * - Hiển thị nội dung mô tả cho dialog
+ * - Có màu chữ nhạt hơn so với tiêu đề
+ */
 function AlertDialogDescription({
   className,
   ...props
@@ -118,6 +164,11 @@ function AlertDialogDescription({
   )
 }
 
+/**
+ * Component AlertDialogAction - Nút hành động chính
+ * - Thường là nút xác nhận (như "Xóa", "Lưu")
+ * - Có kiểu dáng nổi bật để thu hút sự chú ý
+ */
 function AlertDialogAction({
   className,
   ...props
@@ -130,6 +181,11 @@ function AlertDialogAction({
   )
 }
 
+/**
+ * Component AlertDialogCancel - Nút hủy
+ * - Đóng dialog khi nhấn
+ * - Có kiểu dáng phụ để phân biệt với nút hành động chính
+ */
 function AlertDialogCancel({
   className,
   ...props

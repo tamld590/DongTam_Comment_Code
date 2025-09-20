@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import React from "react";
-
+//Component tạo vùng chứa cho các component khác (layout container chính) với các kiểu dáng mặc định
 interface OCRContainerProps extends React.PropsWithChildren {
   className?: string;
 }

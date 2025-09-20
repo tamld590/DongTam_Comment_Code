@@ -19,7 +19,7 @@ export interface IProps {
   isEditMode?: boolean;
   onView?: () => void;
 }
-
+//Nơi hiển thị kết quả OCR sau khi trích xuất xong
 const OCRTableResult = ({
   data,
   isEditMode,

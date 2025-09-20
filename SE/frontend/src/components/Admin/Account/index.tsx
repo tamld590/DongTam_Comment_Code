@@ -10,23 +10,23 @@ import { formatDateTimeVN, formatSizeStorage } from "@/utils/utils";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-
+//Hiển thị admin account, nơi quản lý thông tin của tất cả người dùng hiện tại
 const AdminAccount = () => {
-  const { page, pageSize, setPageSize, setPage } = usePagination();
+  const { page, pageSize, setPageSize, setPage } = usePagination();//Định nghĩa pagination phân trang
 
   const { loading, userList, totalPages, fetch } = useAccountList({
     page: page,
     take: pageSize,
-  });
+  });//Lấy danh sách thông tin user
   const handlePageSizeChange = (newPage: number) => {
     setPageSize(newPage);
-  };
+  };//Thay đổi số lượng user mỗi trang
 
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
-  };
+  };//Thay đổi trang
 
-  const getRows = () => {
+  const getRows = () => {//Hiển thị bảng danh sách thông tin user
     const headers: ITableHeader<IUserResponse>[] = [
       {
         label: "Name",

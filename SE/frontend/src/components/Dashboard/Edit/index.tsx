@@ -4,11 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import ProjectForm from "../ProjectForm";
-
+//Hiển thị form edit project
 export default function EditProjectPage() {
-  const params = useParams();
-  const id = params.slug as string;
-  console.log(id);
+  const params = useParams();//Lấy thông tin project
+  const id = params.slug as string;//Lấy id project
+  console.log(id);//In id project
 
   return (
     <OCRContainer>
@@ -16,10 +16,10 @@ export default function EditProjectPage() {
         <div className="flex gap-2 text-xl font-medium text-neutral-950 items-center mb-4">
           <Link href={"/project"}>
             <Image alt="back-icon" width={24} height={24} src={"/icons/back.svg"} />
-          </Link>
-          Edit Project
+          </Link>{/*Icon quay lại trang project*/}
+          Edit Project{/*Hiển thị label edit project*/}
         </div>
-        <ProjectForm id={id} />
+        <ProjectForm id={id} />{/*Hiển thị form create project nhưng với chức năng chỉnh sửa*/}
       </div>
     </OCRContainer>
   );

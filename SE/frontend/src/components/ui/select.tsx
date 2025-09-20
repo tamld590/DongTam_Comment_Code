@@ -6,24 +6,48 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
+/**
+ * Component gốc của Select, cung cấp ngữ cảnh và trạng thái cho các thành phần con.
+ * 
+ * @component
+ * @example
+ * <Select>
+ *   <SelectTrigger>Chọn một tùy chọn</SelectTrigger>
+ *   <SelectContent>
+ *     <SelectItem value="option1">Tùy chọn 1</SelectItem>
+ *     <SelectItem value="option2">Tùy chọn 2</SelectItem>
+ *   </SelectContent>
+ * </Select>
+ */
 function Select({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />
 }
 
+/**
+ * Nhóm các mục chọn lại với nhau, thường đi kèm với SelectLabel.
+ */
 function SelectGroup({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Group>) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />
 }
 
+/**
+ * Hiển thị giá trị đã chọn hoặc placeholder khi chưa chọn.
+ */
 function SelectValue({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return <SelectPrimitive.Value data-slot="select-value" {...props} />
 }
 
+/**
+ * Nút kích hoạt mở dropdown chọn.
+ * 
+ * @param {'sm'|'default'} [size='default'] - Kích thước của nút kích hoạt
+ */
 function SelectTrigger({
   className,
   size = "default",
@@ -50,6 +74,11 @@ function SelectTrigger({
   )
 }
 
+/**
+ * Nội dung dropdown của Select, chứa các mục chọn.
+ * 
+ * @param {'popper'|'item-aligned'} [position='popper'] - Cách căn chỉnh vị trí dropdown
+ */
 function SelectContent({
   className,
   children,
@@ -85,6 +114,9 @@ function SelectContent({
   )
 }
 
+/**
+ * Nhãn cho nhóm các mục chọn, thường dùng để phân loại.
+ */
 function SelectLabel({
   className,
   ...props
@@ -98,6 +130,10 @@ function SelectLabel({
   )
 }
 
+/**
+ * Một mục chọn trong dropdown.
+ * Hiển thị dấu tích khi được chọn.
+ */
 function SelectItem({
   className,
   children,
@@ -122,6 +158,9 @@ function SelectItem({
   )
 }
 
+/**
+ * Đường phân cách giữa các nhóm mục chọn.
+ */
 function SelectSeparator({
   className,
   ...props
@@ -135,6 +174,9 @@ function SelectSeparator({
   )
 }
 
+/**
+ * Nút cuộn lên trong dropdown khi có nhiều mục chọn.
+ */
 function SelectScrollUpButton({
   className,
   ...props
@@ -153,6 +195,9 @@ function SelectScrollUpButton({
   )
 }
 
+/**
+ * Nút cuộn xuống trong dropdown khi có nhiều mục chọn.
+ */
 function SelectScrollDownButton({
   className,
   ...props

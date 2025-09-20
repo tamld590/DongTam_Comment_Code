@@ -17,7 +17,7 @@ export function OCRPopover({
   onOpenChange,
   trigger,
 }: PropsWithChildren<IProps>) {
-  return (
+  return (//OCR hiển thị các lựa chọn nhỏ loại dropdown khi nhấn vào nút
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger onClick={(e) => e.stopPropagation()} asChild>
         {trigger}

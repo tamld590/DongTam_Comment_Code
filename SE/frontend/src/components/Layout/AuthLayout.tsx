@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 import { Toaster } from "../ui/sonner";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return (
+  return (//Trang toàn diện form đăng ký, đăng nhập screen
     <div className="min-h-screen flex">
       {/* Left Panel: dynamic content (form) */}
       <div className="w-full relative md:static md:w-1/2 flex flex-col justify-center items-center bg-gray-100 p-8">
@@ -16,7 +16,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
               width={36}
               height={36}
               alt="icon"
-              src={"/icons/icon-blue.svg"}
+              src={"/icons/icon-blue.svg"}//Logo bên trái màn hình
             />
             <div className="text-2xl font-bold">REDI-MIT</div>
           </Link>
@@ -26,7 +26,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <div className="w-full max-w-sm mt-2">{children}</div>
       </div>
 
-      {/* Right Panel: shared image */}
+      {/* Right Panel: shared image (hình ảnh bên phải đơn đăng nhập, đăng ký) */}
       <div className="hidden md:block md:w-1/2 relative bg-blue-900">
         <Image
           fill
@@ -35,7 +35,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           className="object-cover w-full h-full"
         />
       </div>
-      <Toaster
+      <Toaster //Nơi phát ra thông báo (toast)
         position="bottom-right"
         toastOptions={{
           duration: 3000,

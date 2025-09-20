@@ -77,7 +77,7 @@ export default function Sidebar({
           })}
         </nav>
       )}
-
+     {/* Phần avatar bên dưới thanh sidebar*/}
       <div className="h-[1px] w-[190px] bg-gray-200 absolute bottom-14"></div>
       {/* Account */}
       {loading ? (

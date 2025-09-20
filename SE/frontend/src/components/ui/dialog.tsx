@@ -6,30 +6,52 @@ import { XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
+/**
+ * Component Dialog gốc
+ * - Quản lý trạng thái mở/đóng của dialog
+ * - Cung cấp ngữ cảnh cho các component con
+ */
 function Dialog({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
+/**
+ * Nút/khu vực kích hoạt mở Dialog
+ * - Thường là một button hoặc một phần tử có thể tương tác
+ */
 function DialogTrigger({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
+/**
+ * Portal để render Dialog ra khỏi DOM gốc
+ * - Đảm bảo dialog luôn hiển thị đúng vị trí
+ */
 function DialogPortal({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
 }
 
+/**
+ * Nút đóng Dialog
+ * - Có thể được đặt ở bất kỳ đâu trong Dialog
+ */
 function DialogClose({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Close>) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
+/**
+ * Lớp phủ mờ phía sau Dialog
+ * - Tạo hiệu ứng tập trung vào Dialog
+ * - Tự động đóng Dialog khi click vào (tùy cấu hình)
+ */
 function DialogOverlay({
   className,
   ...props
@@ -38,7 +60,11 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
+        // Hiệu ứng mờ dần khi mở/đóng
+        "data-[state=open]:animate-in data-[state=closed]:animate-out",
+        "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        // Căn chỉnh và lớp phủ
+        "fixed inset-0 z-50 bg-black/50",
         className
       )}
       {...props}
@@ -46,10 +72,16 @@ function DialogOverlay({
   )
 }
 
+/**
+ * Nội dung chính của Dialog
+ * - Chứa toàn bộ nội dung hiển thị trong Dialog
+ * - Tự động căn giữa màn hình
+ * - Có hiệu ứng mở/đóng mượt mà
+ */
 function DialogContent({
   className,
   children,
-  showCloseButton = true,
+  showCloseButton = true,  // Có hiển thị nút đóng không
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
@@ -60,12 +92,22 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 sm:max-w-lg",
+          // Base styles
+          "bg-background",
+          // Hiệu ứng mở/đóng
+          "data-[state=open]:animate-in data-[state=closed]:animate-out",
+          "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+          "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+          // Vị trí và kích thước
+          "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)]",
+          "translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200",
+          "sm:max-w-lg", // Responsive
           className
         )}
         {...props}
       >
         {children}
+        {/* Nút đóng mặc định ở góc phải */}
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
@@ -80,6 +122,11 @@ function DialogContent({
   )
 }
 
+/**
+ * Phần đầu của Dialog
+ * - Thường chứa tiêu đề và mô tả
+ * - Căn chỉnh nội dung theo chiều dọc
+ */
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -90,6 +137,11 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Phần chân của Dialog
+ * - Thường chứa các nút hành động (xác nhận/hủy)
+ * - Tự động đảo thứ tự các nút trên mobile
+ */
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -103,6 +155,11 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Tiêu đề của Dialog
+ * - Hiển thị văn bản tiêu đề nổi bật
+ * - Có thể tùy chỉnh kiểu dáng
+ */
 function DialogTitle({
   className,
   ...props
@@ -116,6 +173,11 @@ function DialogTitle({
   )
 }
 
+/**
+ * Mô tả cho Dialog
+ * - Hiển thị nội dung mô tả chi tiết
+ * - Có màu chữ nhạt hơn so với tiêu đề
+ */
 function DialogDescription({
   className,
   ...props

@@ -15,20 +15,32 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
-
+/**
+ * Context cung cấp form state và methods cho các component con
+ */
 const Form = FormProvider
-
+/**
+ * Định nghĩa kiểu dữ liệu cho FormField context
+ * @template TFieldValues - Kiểu dữ liệu của form values
+ * @template TName - Tên trường trong form
+ */
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > = {
   name: TName
 }
-
+/**
+ * Context để lưu trữ thông tin về form field
+ */
 const FormFieldContext = React.createContext<FormFieldContextValue>(
   {} as FormFieldContextValue
 )
-
+/**
+ * Component FormField
+ * - Bọc các form control để tích hợp với react-hook-form
+ * - Cung cấp context cho các component con
+ */
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
@@ -41,7 +53,9 @@ const FormField = <
     </FormFieldContext.Provider>
   )
 }
-
+/**
+ * Hook để truy cập thông tin về form field
+ */
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext)
   const itemContext = React.useContext(FormItemContext)
@@ -64,15 +78,23 @@ const useFormField = () => {
     ...fieldState,
   }
 }
-
+/**
+ * Định nghĩa kiểu dữ liệu cho FormItem context
+ */
 type FormItemContextValue = {
   id: string
 }
-
+/**
+ * Context để lưu trữ thông tin về form item
+ */
 const FormItemContext = React.createContext<FormItemContextValue>(
   {} as FormItemContextValue
 )
-
+/**
+ * Component FormItem
+ * - Bọc các form control để tích hợp với react-hook-form
+ * - Cung cấp context cho các component con
+ */
 function FormItem({ className, ...props }: React.ComponentProps<"div">) {
   const id = React.useId()
 
@@ -86,7 +108,12 @@ function FormItem({ className, ...props }: React.ComponentProps<"div">) {
     </FormItemContext.Provider>
   )
 }
-
+/**
+ * Component FormLabel
+ * - Hiển thị nhãn cho form field
+ * - Tự động thêm dấu * cho các trường bắt buộc
+ * - Tự động đổi màu khi có lỗi
+ */
 function FormLabel({
   className,
   ...props
@@ -103,7 +130,11 @@ function FormLabel({
     />
   )
 }
-
+/**
+ * Component FormControl
+ * - Bọc các form control để tích hợp với react-hook-form
+ * - Tự động thêm thông tin aria cho các form control
+ */
 function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
 
@@ -121,7 +152,12 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
     />
   )
 }
-
+/**
+ * Component FormDescription
+ * - Hiển thị mô tả cho form field
+ * - Tự động thêm thông tin aria cho các form description
+ * - Tự động ẩn khi có lỗi
+ */
 function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   const { formDescriptionId } = useFormField()
 
@@ -134,7 +170,12 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
     />
   )
 }
-
+/**
+ * Component FormMessage
+ * - Hiển thị thông báo lỗi
+ * - Tự động hiển thị khi có lỗi
+ * - Có thể custom nội dung thông báo
+ */
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   const { error, formMessageId } = useFormField()
   const body = error ? String(error?.message ?? "") : props.children

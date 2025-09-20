@@ -8,7 +8,7 @@ export interface IProps {
   imageUrl: string;
   onClick: (page: number) => void;
 }
-
+// Hiển thị ảnh trong trang invoice ngay bên trái Final Result
 const OCRImageDisplay = ({ page, enable, imageUrl, onClick }: IProps) => {
   const handleChangePage = () => {
     if (onClick) {
@@ -17,7 +17,7 @@ const OCRImageDisplay = ({ page, enable, imageUrl, onClick }: IProps) => {
   };
   return (
     <div
-      onClick={handleChangePage}
+      onClick={handleChangePage}//Khi click vào ảnh bên trái trên cùng sẽ thay đổi trang
       className={cn(
         "relative flex items-center justify-center border p-2 border-blue-500 rounded-lg w-[72px] h-[96px]",
         enable ? "border-blue-500" : "border-neutral-200"

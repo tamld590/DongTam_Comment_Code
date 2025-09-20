@@ -43,37 +43,37 @@ const OCRProjectItem = ({
         `/admin/account/user/project/${item?._id}?name=${encodeURIComponent(
           item?.name
         )}`
-      );
+      );//Nếu là admin, show tất cả item trong project nhưng ko thể sửa đổi thông tin project
     } else {
       router.push(
         `/project/${item?._id}?name=${encodeURIComponent(item?.name)}`
-      );
+      );//Nếu không phải admin, show tất cả item trong project và có thể sửa đổi thông tin project
     }
   };
 
   const handleEdit = (e: React.MouseEvent<HTMLDivElement>) => {
     e.stopPropagation();
     if (onEdit) {
-      onEdit(item._id);
+      onEdit(item._id);//Sửa đổi thông tin project
     }
   };
 
   const handleDelete = () => {
     if (onDelete) {
-      onDelete(item._id);
+      onDelete(item._id);//Xóa project
     }
   };
 
   const handleOpenDialog = () => {
-    setOpenDialog(!openDialog);
+    setOpenDialog(!openDialog);//Hiển thị/ ẩn dialog xác minh khi nhấn vào nút icons/delete.svg bên dropdown trên card project
   };
 
   const handleControlDialogInfo = () => {
-    setOpenDialogInfo(!openDialogInfo);
+    setOpenDialogInfo(!openDialogInfo);//Hiển thị/ ẩn dialog thông tin project khi nhấn vào nút icons/icon-info.svg bên dropdown trên card project
   };
 
   const handleOpenPopover = () => {
-    setOpenPopover(!openPopover);
+    setOpenPopover(!openPopover);//Hiển thị/ ẩn dropdown khi nhấn vào nút icons/three-dots.svg bên trên phải trên card project
   };
 
   return (
@@ -81,11 +81,11 @@ const OCRProjectItem = ({
       className={cn(
         "cursor-pointer z-0 transition hover:ring-1 hover:ring-neutral-500  bg-white p-4 relative rounded-lg",
         isAlignVertical && "flex-row w-full items-center"
-      )}
+      )}//Hiển thị card project
     >
       <OCRPopover
         open={openPopover}
-        onOpenChange={handleOpenPopover}
+        onOpenChange={handleOpenPopover}//Hiển thị/ ẩn dropdown khi nhấn vào nút icons/three-dots.svg bên phải trên card project
         trigger={
           <div
             className={cn(
@@ -102,12 +102,12 @@ const OCRProjectItem = ({
           </div>
         }
       >
-        <div className="flex flex-col">
-          <div
+        <div className="flex flex-col"> {/* OCR hiển thị các lựa chọn nhỏ loại dropdown khi nhấn vào nút icons/three-dots.svg bên phải trên card project */}
+          <div //Nút show thông tin project(metadata)
             onClick={(e) => {
-              e.stopPropagation();
-              handleControlDialogInfo();
-            }}
+              e.stopPropagation();//Ngăn chặn sự kiện click lan ra ngoài
+              handleControlDialogInfo();//Hiển thị/ ẩn dialog thông tin project khi nhấn vào nút icons/icon-info.svg bên dropdown trên card project
+            }}// Lệnh hiển thị thông tin project(metadata)
             className="flex items-center gap-2 text-xs py-2 pl-2 pr-4 cursor-pointer font-medium text-neutral-500 hover:text-neutral-700 rounded-sm transition hover:bg-neutral-100"
           >
             <Image
@@ -118,10 +118,10 @@ const OCRProjectItem = ({
             />
             About Project
           </div>
-          {!isView && (
+          {!isView && (//Nếu người dùng ko phải admin (chỉ có thể xem)
             <>
               <div
-                onClick={handleEdit}
+                onClick={handleEdit}//Hiển thị/ ẩn dialog thông tin project khi nhấn vào nút icons/edit.svg bên trái trên card project
                 className="flex items-center gap-2 text-xs py-2 pl-2 pr-4 cursor-pointer font-medium text-neutral-500 hover:text-neutral-700 rounded-sm transition hover:bg-neutral-100"
               >
                 <Image
@@ -171,32 +171,32 @@ const OCRProjectItem = ({
           </div>
         </div>
       </div>
-      <OCRDialog
+      <OCRDialog //Hiển thị dialog thông tin project (metadata) khi nhấn vào nút icons/icon-info.svg bên dropdown trên card project
         title="Project detail"
         open={openDialogInfo}
-        onOpenChange={handleControlDialogInfo}
+        onOpenChange={handleControlDialogInfo}//Thực thi lệnh hiển thị/ ẩn dialog thông tin project (metadata) khi nhấn vào nút icons/icon-info.svg bên dropdown trên card project
       >
         <div className="grid grid-cols-2 gap-2">
           <div className="flex flex-col gap-4">
-            <div className="text-sm text-gray-600">Project name:</div>
-            <div className="text-sm text-gray-600">Created at:</div>
-            <div className="text-sm text-gray-600">Updated at:</div>
-            <div className="text-sm text-gray-600">Items: </div>
-            <div className="text-sm text-gray-600">Storage use: </div>
-          </div>
+            <div className="text-sm text-gray-600">Project name:</div> {/* Hiển thị label tên project */}
+            <div className="text-sm text-gray-600">Created at:</div> {/* Hiển thị label ngày tạo project */}
+            <div className="text-sm text-gray-600">Updated at:</div> {/* Hiển thị label ngày cập nhật project */}
+            <div className="text-sm text-gray-600">Items: </div> {/* Hiển thị label số lượng item trong project */}
+            <div className="text-sm text-gray-600">Storage use: </div> {/* Hiển thị label dung lượng sử dụng */}
+          </div>{/* Hiển thị các thông tin project (metadata) */}
           <div className="flex flex-col gap-4">
-            <div className="text-sm font-semibold text-black">{item.name}</div>
+            <div className="text-sm font-semibold text-black">{item.name}</div> {/* Hiển thị value tên project người dùng đã nhập*/}
             <div className="text-sm text-black">
               {formatDateVN(item?.createdAt)}
-            </div>
+            </div> {/* Hiển thị value ngày tạo project */}
             <div className="text-sm text-black">
               {formatDateVN(item?.updatedAt)}
-            </div>
-            <div className="text-sm text-black">{item.totalItems}</div>
+            </div> {/* Hiển thị value ngày cập nhật project */}
+            <div className="text-sm text-black">{item.totalItems}</div> {/* Hiển thị value số lượng item trong project */}
             <div className="text-sm text-black">
               {formatSizeStorage(item.size)}
-            </div>
-          </div>
+            </div> {/* Hiển thị value dung lượng đã sử dụng */}
+          </div>{/* Hiển thị các values của các thông tin project (metadata) */}
         </div>
       </OCRDialog>
       <OCRAlertDialog

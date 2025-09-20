@@ -39,7 +39,7 @@ const OCRDialog = ({
   classNameHeader,
   onOpenChange,
 }: IProps) => {
-  return (
+  return ( // OCR hiển thị thông báo (màn hình nhỏ xuất hiện ở giữa)
     <Dialog modal={true} open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className={classNameContainer} hidden={hiddenButtonExit}>

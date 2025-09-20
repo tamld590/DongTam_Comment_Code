@@ -11,18 +11,19 @@ import {
 } from "../ui/table";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-
+// Định nghĩa các props cho component bảng
 export interface IProps<T extends { id: number | string }> {
-  headers: ITableHeader<T>[];
-  data: T[];
-  className?: string;
-  hidePagination?: boolean;
-  classNameHeader?: string;
-  isHideBorder?: boolean;
-  onChangeItemsSelected?: (selectedIds: number[]) => void;
-  onClickRow?: (id: string, item: T) => void;
+  headers: ITableHeader<T>[];          // Mảng các tiêu đề cột
+  data: T[];                          // Dữ liệu hiển thị trong bảng
+  className?: string;                 // Class CSS tùy chỉnh
+  hidePagination?: boolean;           // Ẩn phân trang
+  classNameHeader?: string;           // Class CSS cho header
+  isHideBorder?: boolean;             // Ẩn viền bảng
+  onChangeItemsSelected?: (selectedIds: number[]) => void; // Callback khi chọn item
+  onClickRow?: (id: string, item: T) => void; // Callback khi click vào hàng
 }
 
+// Component bảng tái sử dụn
 const OCRTable = <T extends { id: number | string }>({
   headers,
   data,
@@ -31,6 +32,7 @@ const OCRTable = <T extends { id: number | string }>({
   isHideBorder,
   onClickRow,
 }: IProps<T>) => {
+  // Xử lý sự kiện click vào hàng
   const handleOnClickRow = (id: number | string, item: T) => {
     if (onClickRow) {
       onClickRow(id.toString(), item);
@@ -51,10 +53,10 @@ const OCRTable = <T extends { id: number | string }>({
       ) : (
         <Table
           className={`border-separate border-spacing-0 border h-full overflow-auto ${className}`}
-        >
-          <TableHeader
+        >{/* Bảng */}
+          <TableHeader 
             className={cn("sticky top-0 bg-white border", classNameHeader)}
-          >
+          >{/* Phần đầu (header) của bảng */}
             <TableRow>
               {headers.map((header, index) => (
                 <TableHead
@@ -64,19 +66,19 @@ const OCRTable = <T extends { id: number | string }>({
                     index === headers.length - 1 && "border-r-0",
                     isHideBorder && "border-r-0"
                   )}
-                >
-                  {header.renderHeader && header.renderHeader(header.label)}
+                >{/* Header (Tiêu đề) */}
+                  {header.renderHeader && header.renderHeader(header.label)}{/* Render header (Nội dung tiêu đề) */}
                 </TableHead>
               ))}
             </TableRow>
           </TableHeader>
-          <TableBody>
+          <TableBody>{/* Phần thân (body) của bảng */}
             {data.map((item, index) => (
               <TableRow
                 key={item.id}
                 className="cursor-pointer"
-                onDoubleClick={() => handleOnClickRow(item.id, item)}
-              >
+                onDoubleClick={() => handleOnClickRow(item.id, item)}// Xử lý sự kiện double click vào hàng
+              >{/* Hàng */}
                 {headers.map((header, idx) => (
                   <TableCell
                     key={idx}
@@ -86,9 +88,9 @@ const OCRTable = <T extends { id: number | string }>({
                       index === data.length - 1 && "border-b-0",
                       idx !== 1 && "flex-1 flex-grow",
                       isHideBorder && "border-r-0"
-                    )}
-                  >
-                    {header.renderRow && header.renderRow(item, index)}
+                    )}// Class cho cell (Ô bảng)
+                  >{/* Cell (Ô bảng) */}
+                    {header.renderRow && header.renderRow(item, index)}{/* Render cell (Nội dung trong ô bảng) */}
                   </TableCell>
                 ))}
               </TableRow>

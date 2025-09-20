@@ -43,15 +43,15 @@ export default function Home() {
         <Link href={"/"} className="flex gap-2 items-center">
           <Image width={36} height={36} alt="icon" src={"/icons/icon.svg"} />
           <div className="text-2xl font-bold">REDI-MIT</div>
-        </Link>
+        </Link>{/*Logo REDI-MIT*/}
         {loading ? (
           <div className="gap-2 flex items-center">
-            <Skeleton className="bg-neutral-50 rounded-full w-10 h-10" />
-            <Skeleton className="bg-neutral-50 rounded-xl w-[100px] h-[20px]" />
+            <Skeleton className="bg-neutral-50 rounded-full w-10 h-10" />{/*Skeleton tạo hiệu ứng loading*/}
+            <Skeleton className="bg-neutral-50 rounded-xl w-[100px] h-[20px]" />{/*Skeleton tạo hiệu ứng loading*/}
           </div>
-        ) : name !== undefined ? (
+        ) : name !== undefined ? (//Hiển thị tên và avatar của người dùng khi đã đăng nhập
           <Popover>
-            <PopoverTrigger asChild>
+            <PopoverTrigger asChild>{/*Popover tạo hiệu ứng dropdown (tên và avatar của người dùng)*/}
               <div className="flex gap-2 items-center cursor-pointer">
                 <Image
                   height={32}
@@ -59,7 +59,7 @@ export default function Home() {
                   src={"/images/avatar.jpg"}
                   alt="avatar"
                   className="rounded-full"
-                />
+                />{/*Avatar người dùng*/}
                 <div className="text-white text-xs truncate font-medium">
                   {name}
                 </div>
@@ -72,7 +72,7 @@ export default function Home() {
               align="end"
             >
               <div className="flex flex-col gap-1 w-full">
-                <Link
+                <Link /*Link đến trang dashboard hoặc project (cả cái nút Dashboard)*/
                   href={role === "000" ? "/admin/dashboard" : "/project"}
                   className="p-2 flex gap-1 hover:bg-neutral-100 transition rounded-lg cursor-pointer items-center"
                 >
@@ -85,7 +85,7 @@ export default function Home() {
                   Dashboard
                 </Link>
                 <div
-                  onClick={handleLogout}
+                  onClick={handleLogout}/*Thực thi lệnh đăng xuất (cả cái nút Log out)*/
                   className="p-2 flex gap-1 hover:bg-neutral-100 transition rounded-lg cursor-pointer items-center"
                 >
                   <Image
@@ -99,16 +99,16 @@ export default function Home() {
               </div>
             </PopoverContent>
           </Popover>
-        ) : (
+        ) : (//Hiển thị nút login và register khi chưa đăng nhập(người mới dùng)
           <div className="flex items-center gap-6">
-            <Link href="/login">
-              <Button className="text-white bg-transparent rounded-lg px-4 py-2 hover:border-white hover:bg-transparent hover:border cursor-pointer">
+            <Link href="/login">{/*Link đến trang login*/}
+              <Button className="text-white bg-transparent rounded-lg px-4 py-2 hover:border-white hover:bg-transparent hover:border cursor-pointer">{/*Nút login*/}
                 Log in
               </Button>
             </Link>
 
-            <Link href="/signup">
-              <Button className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg cursor-pointer">
+            <Link href="/signup">{/*Link đến trang register*/}
+              <Button className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg cursor-pointer">{/*Nút register*/}
                 Register
               </Button>
             </Link>

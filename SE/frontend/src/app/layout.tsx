@@ -26,13 +26,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
+  return (/*Hiển thị toàn bộ cả screen (trọn bộ cả tệp html)*/
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
-        <Toaster
+        <Toaster /*Nơi hiển thị thông báo bên phải dưới màn hình khi có sự kiện xảy ra*/
           position="bottom-right"
           toastOptions={{
             duration: 3000,
@@ -45,7 +45,7 @@ export default function RootLayout({
               info: "text-blue-400",
               description: "text-xs text-neutral-500"
             },
-          }}
+          }}/*Trang trí thông báo*/
         />
       </body>
     </html>

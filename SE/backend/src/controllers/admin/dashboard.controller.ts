@@ -34,7 +34,7 @@ export const getStatistic = async (
     next(err);
   }
 };
-//Lấy dữ liệu cho biểu đồ
+//Lấy dữ liệu cho biểu đồ dạng thống kê (biểu đồ cột)
 export const getBarChartData = async (
   req: Request,
   res: Response,
@@ -76,7 +76,7 @@ export const getBarChartData = async (
     next(err);
   }
 };
-
+//Lấy dữ liệu cho biểu đồ dạng thống kê (biểu đồ tròn)
 export const getDonutChartData = async (
   req: Request,
   res: Response,

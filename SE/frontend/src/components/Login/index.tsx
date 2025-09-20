@@ -15,9 +15,9 @@ const loginSchema = z.object({
   password: z
     .string()
     .min(6, { message: "Password must be at least 6 characters." }),
-});
+});//Validate form đăng nhập
 
-type LoginForm = z.infer<typeof loginSchema>;
+type LoginForm = z.infer<typeof loginSchema>;//Type của form đăng nhập
 
 export default function SignIn() {
   const router = useRouter();
@@ -53,16 +53,16 @@ export default function SignIn() {
       if (error?.response?.data?.message === "INVALID_PASSWORD") {
         toast.error("Email or password are not valid", {
           position: "top-center",
-        });
+        });// Hiển thị thông báo khi email hoặc mật khẩu không hợp lệ
       } else {
         toast.error("Something went wrong", {
           position: "top-center",
-        });
+        }); // Hiển thị thông báo khi có lỗi xảy ra
       }
     }
   };
 
-  return (
+  return (//Form đăng nhập bên trái màn hình trang đăng nhập, đăng ký
     <AuthLayout>
       <AnimatedPage>
         <h2 className="text-2xl font-semibold mb-2">Sign in</h2>
@@ -74,7 +74,7 @@ export default function SignIn() {
         </p>
 
         <form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={handleSubmit(onSubmit)/*Button Submit activated*/}
           noValidate
           className="space-y-4"
         >
@@ -84,7 +84,7 @@ export default function SignIn() {
               type="email"
               placeholder="Enter Email"
               className="w-full bg-white"
-              {...register("email")}
+              {...register("email")}/*Register email */
             />
             {errors.email && (
               <p className=" text-red-500 mt-0.5 text-xs">
@@ -98,7 +98,7 @@ export default function SignIn() {
               type="password"
               placeholder="Enter Password"
               className="w-full bg-white"
-              {...register("password")}
+              {...register("password")}/*Register password */
             />
             {errors.password && (
               <p className=" text-red-500 text-xs mt-0.5">
@@ -109,7 +109,7 @@ export default function SignIn() {
           <Button
             type="submit"
             className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition"
-            disabled={isSubmitting}
+            disabled={isSubmitting}/*Button sẽ không hoạt động khi đang submit*/
           >
             {isSubmitting ? "Signing in..." : "Sign in"}
           </Button>

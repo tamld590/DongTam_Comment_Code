@@ -8,7 +8,7 @@ interface IProps {
   iconEnd?: ReactNode;
   onClick?: () => void;
 }
-
+//Header của table trong trang item của project
 const OCRHeaderCellTable = ({
   id,
   label,

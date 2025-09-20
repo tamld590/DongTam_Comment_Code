@@ -11,45 +11,45 @@ import { deleteProjectById } from "@/services/project.service";
 import { toast } from "sonner";
 import { useParams, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
-
+//Hiển thị dashboard
 const Dashboard = () => {
-  const router = useRouter();
-  const params = useParams();
-  const id = params.id as string;
-  const [cardDisplay, setCardDisplay] = useState<"card" | "horizontal">();
+  const router = useRouter();//Định nghĩa router
+  const params = useParams();//Lấy thông tin project
+  const id = params.id as string;//Lấy id project
+  const [cardDisplay, setCardDisplay] = useState<"card" | "horizontal">();//Hiển thị style card
   const { projectList, loading, fetch } = useProject(id);
 
   useEffect(() => {
-    const user = localStorage.getItem("userInfo");
-    const userObj = user ? JSON.parse(user) : {};
+    const user = localStorage.getItem("userInfo");//Lấy thông tin user
+    const userObj = user ? JSON.parse(user) : {};//Lấy object user
     if (userObj.cardDisplay) {
-      setCardDisplay(userObj.cardDisplay);
+      setCardDisplay(userObj.cardDisplay);//Hiển thị style card
     } else {
-      setCardDisplay("card");
+      setCardDisplay("card");//Hiển thị style card
     }
   }, []);
 
-  const handleChangeStyle = (value: "card" | "horizontal") => {
+  const handleChangeStyle = (value: "card" | "horizontal") => {//Thay đổi style card
     if (cardDisplay === value) {
       return;
     }
-    const user = localStorage.getItem("userInfo");
-    const userObj = user ? JSON.parse(user) : {};
-    const newUserInfo = { ...userObj, cardDisplay: value };
-    localStorage.setItem("userInfo", JSON.stringify(newUserInfo));
-    setCardDisplay(value);
+    const user = localStorage.getItem("userInfo");//Lấy thông tin user
+    const userObj = user ? JSON.parse(user) : {};//Lấy object user
+    const newUserInfo = { ...userObj, cardDisplay: value };//Lấy thông tin người dùng mới
+    localStorage.setItem("userInfo", JSON.stringify(newUserInfo));//Lưu thông tin người dùng mới
+    setCardDisplay(value);//Hiển thị style card
   };
 
-  const handleEdit = (id: string) => {
-    router.push(`/project/${id}/edit`);
+  const handleEdit = (id: string) => {//Chuyển đến trang edit project
+    router.push(`/project/${id}/edit`);//Endpoint edit project
   };
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id: string) => {//Xóa project
     try {
-      await deleteProjectById(id);
+      await deleteProjectById(id);//Gọi API xóa project
       fetch();
-      toast.success("Project has been deleted");
+      toast.success("Project has been deleted");//Thông báo xóa project thành công
     } catch {
-      toast.error("Something went wrong");
+      toast.error("Something went wrong");//Thông báo xóa project thất bại
     }
   };
   return (
@@ -64,14 +64,14 @@ const Dashboard = () => {
             )
           ) : (
             <div className="text-xl text-neutral-950 font-bold">
-              Project ({projectList?.length})
+              Project ({projectList?.length}){/* Hiển thị số lượng project hiện có*/}
             </div>
           )}
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2"> {/* Hiển thị 2 nút style (card và horizontal)*/}
             <div className="bg-neutral-200 flex gap-1 items-center rounded-lg ">
               <button
-                onClick={() => handleChangeStyle("card")}
+                onClick={() => handleChangeStyle("card")}/* Thay đổi style card (thẻ)*/
                 className="p-2 bg-transparent rounded-l-lg border-none outline-none hover:bg-neutral-300"
               >
                 <Image
@@ -87,14 +87,14 @@ const Dashboard = () => {
               </button>
               <div className="w-[1px] h-4 bg-neutral-400"></div>
               <button
-                onClick={() => handleChangeStyle("horizontal")}
+                onClick={() => handleChangeStyle("horizontal")}/* Thay đổi style horizontal (que ngang) */
                 className="p-2 bg-transparent rounded-r-lg border-none hover:bg-neutral-300"
               >
                 <Image
                   width={20}
                   height={20}
                   alt="card"
-                  className="text-"
+                  className="text-neutral-950"
                   src={
                     cardDisplay === "horizontal"
                       ? "/icons/horizontal.svg"
@@ -103,7 +103,7 @@ const Dashboard = () => {
                 />
               </button>
             </div>
-            {!id && (
+            {!id && (//Nút create project bên phải trên màn hình (tránh lộn với edit khi có id)
               <Button className="bg-blue-500 hover:bg-blue-600 transition cursor-pointer">
                 <Link href={"/project/create"}>Create project</Link>
               </Button>
@@ -119,7 +119,7 @@ const Dashboard = () => {
               />
             ))}
           </div>
-        ) : (
+        ) : (//Hiển thị toàn bộ project sau khi tạo ra, trước khi xóa
           <div
             className={cn(
               "grid lg:grid-cols-4 md:grid-cols-2 gap-4 mt-6 w-full",

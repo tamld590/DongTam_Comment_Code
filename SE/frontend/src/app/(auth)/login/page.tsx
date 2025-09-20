@@ -2,7 +2,7 @@
 "use client";
 
 import SignIn from "@/components/Login";
-
+//Hiển thị trang đăng nhập lên screen
 export default function SignInPage() {
-  return <SignIn />;
+  return <SignIn />;//Hiển thị trang đăng nhập
 }

@@ -21,7 +21,7 @@ const registerSchema = z
       .string()
       .min(6, { message: "Password must be at least 6 characters." }),
     confirmPassword: z.string(),
-  })
+  })//Validate form đăng ký
   .refine(
     (data) => {
       return data.confirmPassword === data.password;
@@ -30,10 +30,10 @@ const registerSchema = z
       message: "Confirm password must match with password.",
       path: ["confirmPassword"],
     }
-  );
+  );//Validate form đăng ký
 
-type RegisterForm = z.infer<typeof registerSchema>;
-
+type RegisterForm = z.infer<typeof registerSchema>;//Type của form đăng ký
+//Nơi thực thi logic đăng ký cho người dùng
 export default function SignUp() {
   const router = useRouter();
   const [errorMessage, setErrorMessage] = useState<string>();
@@ -48,17 +48,17 @@ export default function SignUp() {
   const onSubmit = async (data: RegisterForm) => {
     try {
       // TODO: split code to an auth service
-      const res = await api.post("/register", data);
+      const res = await api.post("/register", data);//Call API register
 
-      const { accessToken, refreshToken } = res.data;
-      const user = JSON.stringify(res.data.user);
+      const { accessToken, refreshToken } = res.data;//Response from API register(lấy token)
+      const user = JSON.stringify(res.data.user);//Response from API register(lấy user)
 
       // Lưu token vào localStorage
-      localStorage.setItem("accessToken", accessToken);
-      localStorage.setItem("refreshToken", refreshToken);
-      localStorage.setItem("userInfo", user);
+      localStorage.setItem("accessToken", accessToken);//Lưu token vào localStorage
+      localStorage.setItem("refreshToken", refreshToken);//Tái tạo token vào localStorage
+      localStorage.setItem("userInfo", user);//Lưu user vào localStorage
 
-      router.push("/project");
+      router.push("/project");//Chuyển trang đến trang project
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       if (err?.response?.data?.message === "EMAIL_EXISTS") {
@@ -68,7 +68,7 @@ export default function SignUp() {
       }
     }
   };
-  return (
+  return (//Sign Up Screen
     <AuthLayout>
       <AnimatedPage>
         <h2 className="text-2xl font-semibold mb-2">Sign up</h2>
@@ -80,7 +80,7 @@ export default function SignUp() {
         </p>
 
         <form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={handleSubmit(onSubmit)/*Button Submit activated*/}
           className="space-y-4"
           noValidate
         >
@@ -90,7 +90,7 @@ export default function SignUp() {
               type="text"
               placeholder="Enter your name"
               className="w-full bg-white"
-              {...register("name")}
+              {...register("name")/*Register name */}
             />
             {errors.name && (
               <p className="text-red-500 mt-0.5 text-xs">
@@ -106,9 +106,9 @@ export default function SignUp() {
               className="w-full bg-white"
               {...register("email", {
                 onChange: (e) => {
-                  setErrorMessage("");
+                  setErrorMessage("");//Clear error message
                 },
-              })}
+              })/*Register email */}
             />
             {errors.email && (
               <p className="text-red-500 mt-0.5 text-xs">
@@ -125,7 +125,7 @@ export default function SignUp() {
               type="password"
               placeholder="Enter your password"
               className="w-full bg-white"
-              {...register("password")}
+              {...register("password")/*Register password */}
             />
             {errors.password && (
               <p className="text-red-500 text-xs mt-0.5">
@@ -141,7 +141,7 @@ export default function SignUp() {
               type="password"
               placeholder="Confirm Password"
               className="w-full bg-white"
-              {...register("confirmPassword")}
+              {...register("confirmPassword")/*Register confirm password */}
             />
             {errors.confirmPassword && (
               <p className="text-red-500 text-xs mt-0.5">

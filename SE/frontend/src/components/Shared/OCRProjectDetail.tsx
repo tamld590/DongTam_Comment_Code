@@ -26,56 +26,56 @@ import { Input } from "../ui/input";
 import { isEqual } from "lodash";
 import { toast } from "sonner";
 import { ResultService } from "@/services/result.service";
-
+//Hiển thị thông tin result (text)
 export const resultTextMetadataSchema = z.object({
-  id: z.string(),
-  name: z.string().min(1, { message: "Name is required" }),
-  value: z.string().min(1, { message: "Value is required" }),
+  id: z.string(),//ID của result
+  name: z.string().min(1, { message: "Name is required" }),//Tên result
+  value: z.string().min(1, { message: "Value is required" }),//Giá trị result
 });
-
+//Hiển thị thông tin result (table)
 export const resultTableMetadataSchema = z.object({
-  id: z.string(),
-  name: z.string().min(1, { message: "Table name is required" }),
+  id: z.string(),//ID của result
+  name: z.string().min(1, { message: "Table name is required" }),//Tên result
   value: z
     .array(
       z.record(
-        z.string().min(1, { message: "Column key is required" }),
-        z.string().min(1, { message: "Cell value is required" })
-      )
-    )
-    .min(1, { message: "Table must have at least one row" }),
+        z.string().min(1, { message: "Column key is required" }),//Tên cột
+        z.string().min(1, { message: "Cell value is required" })//Giá trị ô
+      )//Bản ghi result
+    )//Giá trị result
+    .min(1, { message: "Table must have at least one row" }),//Giá trị result
 });
-
+//Hiển thị thông tin result (text và table)
 export const resultSchema = z.array(
   z.discriminatedUnion("fieldType", [
-    resultTextMetadataSchema.extend({ fieldType: z.literal("TEXT") }),
-    resultTableMetadataSchema.extend({ fieldType: z.literal("TABLE") }),
+    resultTextMetadataSchema.extend({ fieldType: z.literal("TEXT") }),//Loại result (text)
+    resultTableMetadataSchema.extend({ fieldType: z.literal("TABLE") }),//Loại result (table)
   ])
 );
 
-export type IResultForm = z.infer<typeof resultSchema>;
-
+export type IResultForm = z.infer<typeof resultSchema>;//Loại result (text và table)
+//Hiển thị thông tin result (text và table)
 interface OCRProjectDetailProps {
   data: IItemMap;
   isAdmin?: boolean;
 }
-
+//Hiển thị thông tin result (text và table)
 const OCRProjectDetail: React.FC<OCRProjectDetailProps> = ({
   data,
   isAdmin,
 }) => {
-  const [isEditMode, setIsEditMode] = useState<boolean>(false);
-  const [page, setPage] = useState<number>(0);
-  const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
+  const [isEditMode, setIsEditMode] = useState<boolean>(false);//Hiển thị form edit
+  const [page, setPage] = useState<number>(0);//Hiển thị trang
+  const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);//Hiển thị carousel
   const { loading, isPageEdited, resultList, resultTable, fetch } =
     useItemDetail({
-      id: data.id,
-      page,
-    });
-  const decodeKey = (safeKey: string) => decodeURIComponent(safeKey);
+      id: data.id,//ID của item
+      page,//Hiển thị trang
+    });//Lấy dữ liệu result từ API
+  const decodeKey = (safeKey: string) => decodeURIComponent(safeKey);//Giải mã key
   const form = useForm<IResultForm>({
     mode: "onChange",
-    resolver: zodResolver(resultSchema),
+    resolver: zodResolver(resultSchema),//Giải mã schema
     defaultValues: useMemo(
       () =>
         resultList.map((r) =>
@@ -84,18 +84,18 @@ const OCRProjectDetail: React.FC<OCRProjectDetailProps> = ({
                 fieldType: "TEXT" as const,
                 id: String(r.id),
                 name: r.name,
-                value: r.value as string,
+                value: r.value as string,//Giá trị result dạng text
               }
             : {
                 fieldType: "TABLE" as const,
                 id: String(r.id),
                 name: r.name,
-                value: r.value as Record<string, any>[],
+                value: r.value as Record<string, any>[],//Giá trị result dạng table
               }
-        ),
+        ),//Giá trị result
       [resultList]
     ),
-  });
+  });//Hiển thị form edit
 
   // Only reset form if resultList has actually changed
   useEffect(() => {
@@ -113,7 +113,7 @@ const OCRProjectDetail: React.FC<OCRProjectDetailProps> = ({
             name: r.name,
             value: r.value as Record<string, any>[],
           }
-    );
+    );//Giá trị result
     if (!isEqual(form.getValues(), newValues)) {
       form.reset(newValues);
       console.log(form.getValues());

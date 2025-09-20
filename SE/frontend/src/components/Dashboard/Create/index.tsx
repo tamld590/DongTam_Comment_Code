@@ -15,10 +15,10 @@ export default function CreateProjectPage() {
               height={24}
               src={"/icons/back.svg"}
             />
-          </Link>
-          Create Project
+          </Link>{/*Icon quay lại trang project*/}
+          Create Project{/*Hiển thị label create project*/}
         </div>
-        <ProjectForm />
+        <ProjectForm />{/*Hiển thị form create project với chức năng tạo mới*/}
       </div>
     </OCRContainer>
   );

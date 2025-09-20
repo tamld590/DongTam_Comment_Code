@@ -16,22 +16,22 @@ dotenv.config();
 
 app.use(
   cors({
-    origin: true,
-    credentials: true,
+    origin: true,//Cho phép request từ bất kỳ origin nào
+    credentials: true,//Cho phép gửi cookie cùng request
   })
 );
-app.use(morgan("combined"));
+app.use(morgan("combined"));//Log request
 app.use(helmet());
 app.use(compression());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // init routes
-app.use("/v1/api", router);
-app.use("/static", express.static(path.join(process.cwd(), "public")));
+app.use("/v1/api", router);//Khai báo route API
+app.use("/static", express.static(path.join(process.cwd(), "public")));//Khai báo route static
 
 app.listen(Number(port), "0.0.0.0", () => {
-  console.log(`Server running on port ${port}`);
+  console.log(`Server running on port ${port}`);//In ra port đang chạy
 });
 
 export default app;

@@ -1,13 +1,15 @@
 import Image from "next/image";
 import React, { ReactNode } from "react";
-
+//Interface định nghĩa cấu trúc của sidebar item
 export interface ISidebarItem {
   title: string;
   url: string;
   icon: ReactNode;
   iconActive: ReactNode;
 }
+//Hook để lấy danh sách cấu trúc trong sidebar bên trái màn hình
 const useSidebar = ({ role }: { role: string }) => {
+  //Danh sách cấu trúc trong sidebar
   const sidebarItems: ISidebarItem[] =
     role === "000"
       ? [
@@ -135,7 +137,7 @@ const useSidebar = ({ role }: { role: string }) => {
           },
         ];
   return {
-    sidebarItems,
+    sidebarItems,//Trả về danh sách cấu trúc trong sidebar
   };
 };
 

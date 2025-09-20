@@ -28,7 +28,7 @@ export function OCRAlertDialog({
       onContinue();
     }
   };
-  return (
+  return (//Hiển thị dialog khi nhấn nút Clear trash
     <AlertDialog open={open} onOpenChange={onOpenChange}> 
       <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
       <AlertDialogContent>

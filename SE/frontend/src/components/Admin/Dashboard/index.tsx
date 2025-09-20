@@ -37,20 +37,20 @@ import { BounceLoader } from "react-spinners";
 import useAccountTopStorage, {
   ITopUserStorageClient,
 } from "@/hooks/admin/useAccountTopStorage";
-
+//Hiển thị trang thống kê của admin, bao gồm các thông tin thống kê và các biểu đồ
 const AdminDashboard = () => {
-  const [getDays, setGetDays] = useState<string>("7");
-  const [range, setRange] = useState<string>("weekly");
+  const [getDays, setGetDays] = useState<string>("7");//Lấy số ngày để hiển thị thông tin
+  const [range, setRange] = useState<string>("weekly");//Lấy khoảng thời gian để hiển thị thông tin
 
   const { dataProject, loading: loadingAccountAndProject } =
-    useAccountAndProject(getDays);
-  const { statistic, loading: loadingStatistic } = useStatistic();
+    useAccountAndProject(getDays);//Lấy thông tin user và project
+  const { statistic, loading: loadingStatistic } = useStatistic();//Lấy thông tin thống kê
   const { projectStatus, loading: loadingProjectStatus } =
-    useProjectStatus(range);
+    useProjectStatus(range);//Lấy thông tin trạng thái project
   const { accountTopStorage, loading: loadingAccountTopStorage } =
-    useAccountTopStorage();
+    useAccountTopStorage();//Lấy thông tin top storage
   const mappedData = () => {
-    const data: IStatisticData[] = [
+    const data: IStatisticData[] = [//Lấy thông tin thống kê ở bên trên bảng thống kê biểu đồ cột
       {
         icon: (
           <Image
@@ -62,7 +62,7 @@ const AdminDashboard = () => {
         ),
         label: "Total users",
         value: statistic.totalUsers,
-      },
+      },//Hiển thị thông tin tổng số user sử dụng hệ thống
       {
         icon: (
           <Image
@@ -74,7 +74,7 @@ const AdminDashboard = () => {
         ),
         label: "Total projects",
         value: statistic.totalProjects,
-      },
+      },//Hiển thị thông tin tổng số project được tạo ra
       {
         icon: (
           <Image
@@ -86,14 +86,14 @@ const AdminDashboard = () => {
         ),
         label: "Total storage used",
         value: formatSizeStorage(statistic.totalStorage),
-      },
+      },//Hiển thị thông tin tổng dung lượng storage đã sử dụng
     ];
     return data;
   };
 
   const COLORS = ["#22c55e", "#eab308", "#ef4444"];
 
-  const getRows = () => {
+  const getRows = () => {//Hiển thị bảng danh sách thông tin top storage
     const headers: ITableHeader<ITopUserStorageClient>[] = [
       {
         label: "#",
@@ -103,7 +103,7 @@ const AdminDashboard = () => {
           </div>
         ),
         renderHeader: (label) => <OCRHeaderCellTable label={label} />,
-      },
+      },//Hiển thị thông tin số thứ tự
       {
         label: "Name",
         renderRow: (data) => (
@@ -112,7 +112,7 @@ const AdminDashboard = () => {
           </div>
         ),
         renderHeader: (label) => <OCRHeaderCellTable label={label} />,
-      },
+      },//Hiển thị thông tin tên user
       {
         label: "Email",
         renderRow: (data) => (
@@ -121,7 +121,7 @@ const AdminDashboard = () => {
           </div>
         ),
         renderHeader: (label) => <OCRHeaderCellTable label={label} />,
-      },
+      },//Hiển thị thông tin email user
       {
         label: "Storage",
         renderRow: (data) => (
@@ -132,22 +132,22 @@ const AdminDashboard = () => {
           </div>
         ),
         renderHeader: (label) => <OCRHeaderCellTable label={label} />,
-      },
+      },//Hiển thị thông tin dung lượng storage mà người dùng đã sử dụng
     ];
     return headers;
   };
 
-  return (
+  return (//Hiển thị toàn bộ trang thống kê
     <OCRContainer className="bg-gray-50 overflow-y-scroll ">
       <div className="w-full h-full flex flex-col space-y-6 pb-12">
         <h1 className="text-2xl font-semibold text-blue-700">Dashboard</h1>
-        <Statistic data={mappedData()} loading={loadingStatistic} />
+        <Statistic data={mappedData()} loading={loadingStatistic} />{/*Lấy thông tin thống kê ở bên trên bảng thống kê biểu đồ cột*/}
 
         {/* Bar Chart */}
         <div className="w-full h-[500px] min-h-[500px] bg-white rounded-2xl shadow p-4">
           <div className="flex justify-between">
             <h2 className="text-lg font-semibold mb-8">Accounts & Projects</h2>
-            <Select onValueChange={setGetDays} defaultValue="7">
+            <Select onValueChange={setGetDays} defaultValue="7"> {/*Lấy số ngày để hiển thị thông tin*/}
               <SelectTrigger className="w-[100px] text-gray-500 border h-[40px] py-0 rounded-lg">
                 <SelectValue placeholder="7 days" />
               </SelectTrigger>
@@ -166,7 +166,7 @@ const AdminDashboard = () => {
             </div>
           ) : (
             <ResponsiveContainer width="100%" height={400}>
-              <BarChart data={dataProject}>
+              <BarChart data={dataProject}>{/*Hiển thị biểu đồ cột*/}
                 <XAxis dataKey="day" />
                 <YAxis />
                 <Tooltip cursor={false} />
@@ -178,7 +178,7 @@ const AdminDashboard = () => {
                     <ul className="flex justify-center gap-4">
                       {payload?.map((entry, index) => (
                         <li
-                          key={`item-${index}`}
+                          key={`item-${index}`}/*Hiển thị legend của biểu đồ cột*/
                           className="flex items-center gap-2"
                         >
                           <span
@@ -239,7 +239,7 @@ const AdminDashboard = () => {
               </div>
             ) : (
               <ResponsiveContainer width="100%" height={300}>
-                <PieChart>
+                <PieChart>{/*Hiển thị biểu đồ tròn */}
                   <Pie
                     data={projectStatus}
                     cx="50%"
@@ -269,7 +269,7 @@ const AdminDashboard = () => {
                     />
                   </Pie>
                   <Tooltip />
-                  <Legend
+                  <Legend /*Hiển thị legend của biểu đồ tròn*/
                     layout="vertical"
                     align="left"
                     verticalAlign="middle"
@@ -328,7 +328,7 @@ const AdminDashboard = () => {
             )}
           </div>
 
-          {/* Div trống để xử lý sau */}
+          {/* Nơi hiển thị bảng danh sách thông tin top storage bên phải dưới màn hình*/}
           <div className="w-1/2 h-[370px] bg-white rounded-2xl shadow p-4 ">
             <div className="flex justify-between mb-4">
               <h2 className="text-lg font-semibold ">Top user storage</h2>
@@ -337,7 +337,7 @@ const AdminDashboard = () => {
                 className="text-blue-500 font-medium text-sm"
               >
                 See all
-              </Link>
+              </Link>{/*Hiển thị link sang trang account của admin để xem tất cả thông tin user*/}
             </div>
             {loadingAccountTopStorage ? (
               <div className="w-full h-full flex items-center justify-center">
@@ -350,7 +350,7 @@ const AdminDashboard = () => {
                 data={accountTopStorage}
                 isHideBorder={true}
                 classNameHeader="bg-gray-100 rounded-lg"
-              />
+              />/*Hiển thị bảng thông tin top storage*/
             )}
           </div>
         </div>
